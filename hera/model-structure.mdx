@@ -22,10 +22,6 @@ icon: "folder-tree"
 | `FLOORS/<floor>/LEVEL_MAIN` | The center Y is the car's stopping height at that landing. |
 | Door group's `LEVEL` | The weld datum for that door group. |
 
-Preserve the offsets between the stopping datum, weld datum, and sill.
-
-Name floors with canonical integers such as `-1`, `0` or `3`. Numbers and `LEVEL_MAIN` heights must both increase from bottom to top. Skipped numbers are fine. Use [floor labels](/hera/configuration/indicators) for names like `L` or `P1`.
-
 ## Door groups
 
 An entrance is available when the same numeric group exists under `.DOORS` on both the car and the landing. Groups `0` and `-1` are reserved.
@@ -37,7 +33,7 @@ With the default front and rear layout:
 | `1` | Front |
 | `2` | Rear |
 
-A landing with only group `2` is rear-only. See [Floors and entrances](/hera/adding-floors) for the landing structure.
+See [Floors and entrances](/hera/adding-floors) for the floor model and landing structure.
 
 ## Door leaves and travel distance
 
@@ -63,10 +59,10 @@ Put touch-enabled, non-colliding sensor parts across the entrance in `CAR/.DOORS
 | Object | Placement and purpose |
 | --- | --- |
 | `.BUTTONS` panel | Place directly under `CAR` or a landing. |
-| `BUTTON` | A direct child of each fixture; also used as the lamp when no LED parts are present. |
-| `LED` parts | Optional direct children of the fixture. Parts with names beginning with `LED` carry the lamp styles. |
+| `BUTTON` | A direct child of each fixture. |
+| `LED` parts | Optional direct children of the fixture. |
 
-See [Buttons and lights](/hera/configuration/buttons) for fixture names and examples.
+See [Buttons and lights](/hera/configuration/buttons) for fixture names and lamp behavior.
 
 ## Optional counterweight
 

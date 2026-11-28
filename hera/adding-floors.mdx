@@ -18,7 +18,7 @@ A floor can omit `.DOORS` or `.BUTTONS` when it has no landing doors or hall but
 
 ## Landing doors
 
-Each child of `.DOORS` is a numeric door group. A group is available at a floor when the same group exists under `CAR/.DOORS`. Groups `0` and `-1` are reserved.
+Each child of `.DOORS` is a numeric door group. A group is available at a floor when the same group exists under `CAR/.DOORS`. See [door groups](/hera/model-structure#door-groups) for the default layout and reserved IDs.
 
 | Child of `.DOORS/<group>` | Type | Purpose |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Each child of `.DOORS` is a numeric door group. A group is available at a floor 
 
 Align the landing doors with the opening and preserve the offset between `LEVEL_MAIN`, `LEVEL`, and the sill. See [Door leaves and travel distance](/hera/model-structure#door-leaves-and-travel-distance) for leaf names and travel.
 
-By default, group `1` is front and group `2` is rear. A floor with only group `2` is rear-only; a front call is rejected there. The matching rear car assembly uses `CAR/.DOORS/2`, and its sensors belong under `CAR/.DOORSENSORS/2`.
+With the default layout, a floor with only group `2` is rear-only; a front call is rejected there. The matching rear car assembly uses `CAR/.DOORS/2`, and its sensors belong under `CAR/.DOORSENSORS/2`.
 
 ## Call stations
 
@@ -39,7 +39,7 @@ Each hall station is organized under `.BUTTONS` by entrance alias and call direc
 | `D` | Down |
 | `N` | Neutral |
 
-Each direction fixture has a direct `BUTTON` BasePart. Optional direct parts whose names begin with `LED` provide lamp styling; if none are present, Hera uses `BUTTON` as the lamp.
+Each direction fixture has a direct `BUTTON` BasePart and can contain optional `LED` parts.
 
 | Path under a floor | Call |
 | --- | --- |

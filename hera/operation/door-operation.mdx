@@ -19,7 +19,7 @@ For scripted controls, use [extension door methods](/hera/extensions/controller#
 
 ## Sensor reopening
 
-The group sensor detects player characters during a normal close. After a reversal, dwell uses `REOPEN_TIMER_LENGTH` or falls back to `TIMER_LENGTH`. While held by the sensor, dwell pauses in `TIMER_HOLD_MODE = 1` and resets in mode `2`. See [obstruction sensor settings](/hera/configuration/doors#obstruction-sensors).
+The group sensor detects player characters during a normal close. After a reversal, the group uses its [reopen timer](/hera/configuration/doors#time-with-the-doors-open); the [hold mode](/hera/configuration/doors#obstruction-sensors) controls the timer during an obstruction.
 
 ## Nudging
 

@@ -8,15 +8,15 @@ Set `INDEPENDENT_SERVICE.ENABLED = true` and choose the preferred `DOOR_GROUP`. 
 
 ## Depart with a held destination
 
-Hold the car's destination button until every entrance is fully closed, then release. At arrival, the selected entrance opens and holds.
+Press and hold the car's destination button to select the destination and close the available entrances. Release once every entrance is fully closed. At arrival, the selected entrance opens and holds.
 
-Releasing the button during closing cancels departure and reopens the available entrances. An explicit Door Open also cancels a pending held-floor departure. On a front-and-rear car, both groups must close before departure.
+Releasing the button during closing cancels departure and reopens the available entrances. An explicit Door Open also cancels a pending held-floor departure.
 
 A custom car panel must send paired press and release messages with `independentServiceFloorControl`, using the same floor and group.
 
 ## Use a separate Door Close control
 
-Hold Door Close through closure, then register the destination. Use this sequence when the integration sends a plain `queueAdd` with source `"car"`.
+Hold Door Close through closure, then register the destination. Releasing Door Close early reopens the entrance. Use this sequence when the integration sends a plain `queueAdd` with source `"car"`.
 
 ## Turn independent service off
 
