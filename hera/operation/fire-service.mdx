@@ -24,7 +24,7 @@ Send mode and constant-pressure inputs from the server. The Phase I control sele
 Turn off independent service, then enable Phase I and select the normal or alternate recall floor. Hera cancels ordinary calls. A moving car can brake at an intermediate landing with its doors closed before running to recall. At recall, the selected entrance opens and holds.
 
 <Note>
-  A stopped or faulted car can be unable to recall. Read `onFireServiceCommandRejected` for the command and reason. See [floor lockout behavior](/hera/extensions/floor-lockouts#lock-behavior) for its interaction with fire service.
+  Phase I recall and Phase II calls bypass [extension floor locks](/hera/extensions/floor-lockouts#lock-behavior). A stopped or faulted car can still be unable to recall; read `onFireServiceCommandRejected` for the command and reason.
 </Note>
 
 ## Phase II firefighter control

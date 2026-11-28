@@ -158,8 +158,7 @@
             "icon": "blocks",
             "pages": [
               "hera/integration/controller-api",
-              "hera/integration/group-control-and-displays",
-              "hera/integration/xcs"
+              "hera/integration/group-control-and-displays"
             ]
           },
           {

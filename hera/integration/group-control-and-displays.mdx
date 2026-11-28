@@ -42,7 +42,7 @@ Set timing in [Indicators and labels](/hera/configuration/indicators). For a ter
 
 ## Floor displays
 
-An extension can use `controller.floor.onChanged` to update a `TextLabel` when the floor indication changes. Read `data.label.label` when a label is available; otherwise, display the numeric `data.floor`. The initial state supplies the numeric floor, so use your floor-label mapping if the display needs a label before the first floor-change event. A remote PI can subscribe through the [BindableEvent API](/hera/integration/controller-api).
+An extension can use `controller.floor.onChanged` to update a `TextLabel` when the floor indication changes. Read `data.label.label` when a label is available; otherwise, display the numeric `data.floor`. The initial state supplies the numeric floor, so use your floor-label mapping if the display needs a label before the first floor-change event. A remote position indicator can subscribe through the [BindableEvent API](/hera/integration/controller-api).
 
 ## Choose the arrow meaning
 

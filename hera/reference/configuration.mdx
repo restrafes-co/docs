@@ -12,7 +12,6 @@ Timers and delays are in seconds unless specified. Distances are in studs and mo
 | Panel movement, ordinary dwell and nudging | [Doors](#doors) |
 | Lamps, arrival sounds and floor names | [Button lights](#button-lights), [sounds](#sounds), [labels and lanterns](#labels-lanterns-and-chime-events) |
 | Idle return or rider attachment | [Parking and passengers](#parking-and-passengers) |
-| Dashboard transport | [XCS connection](#xcs-connection) |
 
 Hera loads extension modules from `Elevator/extensions`. See the [extension reference](/hera/extensions/controller) for runtime controls and lock scopes.
 
@@ -45,8 +44,8 @@ See [Fire service](/hera/operation/fire-service) and [Independent service](/hera
 
 | Setting | Default | Purpose or accepted values |
 | --- | --- | --- |
-| `MOVE.METHOD` | `2` | [Approach method](/hera/configuration/motion#slowing-and-leveling). |
-| `MOVE.ENGINE` | `1` | [Movement engine](/hera/configuration/motion#movement-engine). |
+| [`MOVE.METHOD`](/hera/configuration/motion#slowing-and-leveling) | `2` | `1`: leveling-offset approach; `2`: calculated braking distance. |
+| [`MOVE.ENGINE`](/hera/configuration/motion#movement-engine) | `1` | `1`: CFrame movement; `2`: PrismaticConstraint servo. |
 | `MOVE.MOTOR_SPEED` | `8` | Positive top travel speed. |
 | `MOVE.MOTOR_START_SETTINGS.UP_DELAY` | `0` | Start delay travelling up. |
 | `MOVE.MOTOR_START_SETTINGS.DOWN_DELAY` | `0` | Start delay travelling down. |
@@ -84,7 +83,7 @@ For all speed entries below, values must be at least `0.01`. With methods 2 and 
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `DOORS.METHOD` | `2` | [Door movement method](/hera/configuration/doors#choose-the-movement-method). |
+| [`DOORS.METHOD`](/hera/configuration/doors#choose-the-movement-method) | `2` | `1`: interpolation; `2`: built-in easing; `3`: cubic Bezier curves. |
 | `DOORS.CAR_OPEN_SPEED` | `0.8` | Car opening timing. |
 | `DOORS.FLOOR_OPEN_SPEED` | `0.8` | Landing opening timing. |
 | `DOORS.CAR_CLOSE_SPEED` | `1.5` | Car closing timing. |
@@ -104,7 +103,7 @@ For all speed entries below, values must be at least `0.01`. With methods 2 and 
 | `DOORS.ACCESSIBILITY_TIMER_LENGTH` | `20` | Extended dwell target for an accessible call. Set at or above normal dwell. |
 | `DOORS.NUDGE_TIMER_LENGTH` | `16` | Normal nudge timeout. |
 | `DOORS.ACCESSIBILITY_NUDGE_TIMER_LENGTH` | `60` | Extended nudge target for an accessible call. Set at or above the normal timeout. |
-| `DOORS.TIMER_HOLD_MODE` | `1` | [Obstruction hold mode](/hera/configuration/doors#obstruction-sensors). |
+| [`DOORS.TIMER_HOLD_MODE`](/hera/configuration/doors#obstruction-sensors) | `1` | On obstruction, `1` pauses the timer and `2` resets it. |
 | `DOORS.TIMER_COUNTDOWN_FREQUENCY` | Runtime fallback `1` | Optional countdown update interval. Configuration accepts at least `0.01`; runtime uses a minimum of `0.05`. |
 | `DOORS.SENSOR_ENABLED` | `true` | Detects player-character obstruction during normal service. |
 | `DOORS.TICK` | `RunService.Heartbeat` | Door movement timing signal. |
@@ -162,7 +161,7 @@ These categories live in `BUTTONS`: `CAR`, `HALL`, `DOOR_CONTROL`, and `ALARM`.
 | `BUTTONS.DOOR_CONTROL.LIT_ON_DOOR_MOVE` | `true` | Keeps door-control lights active with door movement. |
 | `MISCELLANEOUS.DOOR_GROUP_ALIASES` | `{ F = 1, R = 2 }` | Maps fixture letters to numeric entrances. |
 
-See [Button lights](/hera/configuration/buttons#button-lights) for the car floor-button release timer.
+The car's ordinary floor-button release timer reads `BUTTONS.HALL.LIT_ON_CLICK_DURATION`. See [Button lights](/hera/configuration/buttons#button-lights) for lamp behavior.
 
 ## Sounds
 
@@ -177,7 +176,7 @@ See [Button lights](/hera/configuration/buttons#button-lights) for the car floor
 
 | Sound entry | Default availability | Additional settings |
 | --- | --- | --- |
-| `SOUNDS.CHIME` | Internal playback enabled | See chime table below. |
+| `SOUNDS.CHIME` | Built-in playback enabled | See chime table below. |
 | `SOUNDS.ON_BUTTON_PRESS` | `HALL = false`; `CARCALL`, `DOOR_CONTROL`, `ALARM = true` | One shared sound with category switches. |
 | `SOUNDS.ON_FLOOR_CHANGE` | Enabled | `ON_FLOOR_CHANGE_TIME = 1`; with floor-display mode 3, value `2` follows tracked floor passage. |
 | `SOUNDS.ON_DOOR_OPEN`, `SOUNDS.ON_DOOR_CLOSE` | Disabled | Opening and closing cues. |
@@ -196,15 +195,15 @@ Paths start with `SOUNDS.CHIME`.
 
 | Entry | Default | Purpose |
 | --- | --- | --- |
-| `INTERNAL_ENABLED` | `true` | Enables Hera's own chime playback. |
-| `CAR_CHIME_TIME` | `3` | Internal car chime timing. |
-| `FLOOR_CHIME_TIME` | `4` | Internal landing chime timing. |
+| `INTERNAL_ENABLED` | `true` | Enables built-in chime playback. |
+| `CAR_CHIME_TIME` | `3` | Built-in car chime timing. |
+| `FLOOR_CHIME_TIME` | `4` | Built-in landing chime timing. |
 | `DATA_CAR.UP`, `DATA_CAR.DOWN` | Supplied audio IDs | Direction-specific car recordings. |
 | `DATA_FLOOR.UP`, `DATA_FLOOR.DOWN` | Supplied audio IDs | Direction-specific landing recordings. |
 
 Each direction entry can contain `SOUND`, `START`, `END`, and `REPEATS`. `START` defaults to `0`, `END` to the full recording length, and `REPEATS` to `0` extra plays. Keep start/end within the recording and end after start.
 
-External events use the separate `API.CHIME` timing. See [lantern and chime timing](/hera/configuration/indicators#when-lanterns-turn-on) for the available values.
+Timing values are `1` at leveling, `2` at the start of opening, `3` when fully open, and `4` at leveling after travel or opening for a current-floor call. External events use the separate `API.CHIME` timing. The same values apply to [lantern timing](/hera/configuration/indicators#when-lanterns-turn-on).
 
 See [Sound and voice](/hera/configuration/sound-and-voice).
 
@@ -215,14 +214,14 @@ See [Sound and voice](/hera/configuration/sound-and-voice).
 | `API.FLOOR_LABELS.FLOORS` | `{}` | Numeric floor keys, with `LABEL`, optional `PRIMARY`, and `IGNORE_PREFIX_SUFFIX`. |
 | `API.FLOOR_LABELS.COMMON_PREFIX` | `{}` | Prefixes keyed by numeric door group. |
 | `API.FLOOR_LABELS.COMMON_SUFFIX` | `{}` | Suffixes keyed by numeric door group. |
-| `API.FLOOR.FLOOR_CHANGE_TIME` | `2` | [Floor indication timing](/hera/configuration/indicators#when-the-floor-display-changes). |
+| [`API.FLOOR.FLOOR_CHANGE_TIME`](/hera/configuration/indicators#when-the-floor-display-changes) | `2` | `1` and `2`: approaching floor; `3`: next stoppable floor. |
 | `API.FLOOR.FLOOR_CHANGE_ON_ACCELERATION` | `true` | Allows mode 3 floor indication changes during acceleration. |
 | `API.CHIME.CAR_CHIME_TIME` | `3` | External car chime event timing. |
 | `API.CHIME.FLOOR_CHIME_TIME` | `4` | External landing chime event timing. |
 | `API.INDICATOR.FLOOR_LIT_TIME` | `4` | Landing lantern turn-on timing. |
 | `API.INDICATOR.CAR_LIT_TIME` | `2` | Car lantern turn-on timing. |
-| `API.INDICATOR.FLOOR_UNLIT_TIME` | `2` | [Landing lantern turn-off timing](/hera/configuration/indicators#when-lanterns-turn-off). |
-| `API.INDICATOR.CAR_UNLIT_TIME` | `2` | Car lantern turn-off timing. |
+| [`API.INDICATOR.FLOOR_UNLIT_TIME`](/hera/configuration/indicators#when-lanterns-turn-off) | `2` | `1`: start of closing; `2`: end of closing. |
+| `API.INDICATOR.CAR_UNLIT_TIME` | `2` | Car lantern turn-off timing, with the same choices. |
 
 See [Indicators and labels](/hera/configuration/indicators) for timing values.
 
@@ -240,7 +239,7 @@ See [Calls and dispatch](/hera/operation/dispatch-and-calls).
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `VOICE.ENABLED` | `false` | Enables announcements. |
-| `VOICE.PRESET` | `"sample"` | Supplied preset name, or `"user-defined"` for your own vocabulary. |
+| `VOICE.PRESET` | `"sample"` | Selects the `sample` voice. See [custom recordings](/hera/configuration/sound-and-voice#use-your-own-recording) to use your own vocabulary. |
 | `VOICE.VOLUME` | `0.15` | Announcement volume. |
 | `VOICE.PITCH` | `1` | Playback speed/pitch. |
 | `VOICE.EMITTER_SIZE` | `5` | Nearby emission area. |
@@ -251,9 +250,9 @@ See [Calls and dispatch](/hera/operation/dispatch-and-calls).
 | `VOICE.DATA.CUES.EVENTS` | Supplied event entries | Each has `ENABLED` and `CUSTOM_CUE`. |
 | `VOICE.DATA.CUES.FLOOR` | Supplied floor entries | Numeric floor keys with `ENABLED` and `CUSTOM_CUE`. |
 
-Available presets include `sample`, `eve-beta-v1` and `eve-beta-v2`. Each preset supplies its own vocabulary. Set `DATA.CUES` to select the phrases.
+The `sample` preset supplies vocabulary audio and timestamps. Set `DATA.CUES` to select the phrases.
 
-See [Sound and voice](/hera/configuration/sound-and-voice#enable-voice-with-a-preset) for event names, pauses, placeholders, and a custom-recording example.
+See [Sample voice tokens](/hera/configuration/sound-and-voice#sample-voice-tokens) and [Sound and voice](/hera/configuration/sound-and-voice#choose-announcements) for cues, placeholders, and custom recordings.
 
 ## Parking and passengers
 
@@ -263,21 +262,7 @@ See [Sound and voice](/hera/configuration/sound-and-voice#enable-voice-with-a-pr
 | `MISCELLANEOUS.PARKING.FLOOR` | `nil` | Parking landing; startup floor when unset. |
 | `MISCELLANEOUS.PARKING.REQUIRED_IDLE_TIME` | `60` | Non-negative idle wait before parking. |
 | `MISCELLANEOUS.WELD.PLAYERS_ENABLED` | `true` | Keeps detected passengers attached during travel. |
-| `MISCELLANEOUS.WELD.UNWELD_TIME` | `2` | [Passenger release phase](/hera/operation/parking-and-welding#passenger-welding); not seconds. |
+| [`MISCELLANEOUS.WELD.UNWELD_TIME`](/hera/operation/parking-and-welding#passenger-welding) | `2` | Release phase: `1` leveling, `2` full stop, `3` pre-opening or full stop if pre-opening does not run. Not seconds. |
 | `MISCELLANEOUS.WELD.OBJECTS_ENABLED` | `false` | Hera forces loose-object welding off during startup. |
 
 See [Parking and passengers](/hera/operation/parking-and-welding).
-
-## XCS connection
-
-| Setting | Default | Purpose |
-| --- | --- | --- |
-| `XCS.ELEVATOR_ID` | `nil` | XCS elevator access point ID. |
-| `XCS.LOCATION_ID` | `nil` | XCS location ID. |
-| `XCS.API_URL` | `nil` | HTTPS API base URL for reporting. |
-| `XCS.API_KEY` | `nil` | Organization API key for reporting. |
-| `XCS.STATUS_POLLING_ENABLED` | `true` | Enables outgoing reports when URL and key are set. |
-| `XCS.STATUS_POLL_SECONDS` | `5` | Polling interval, limited to between 2 and 30 seconds. |
-| `XCS.MESSAGING_CONTROL_ENABLED` | `true` | Enables incoming remote controls. |
-
-The bridge remains inactive without its connection IDs and requires a live game server. See [Connect XCS](/hera/integration/xcs).

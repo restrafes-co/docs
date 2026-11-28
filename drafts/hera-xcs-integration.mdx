@@ -33,7 +33,7 @@ XCS = {
 },
 ```
 
-`NAME.ID` identifies the car in reports. Give each car a distinct ID within its server. `XCS.ELEVATOR_ID` identifies the XCS access point. Use an HTTPS base URL without an endpoint path. If the installation only receives commands, omit the key and set `STATUS_POLLING_ENABLED = false`. [Field defaults](/hera/reference/configuration#xcs-connection)
+`NAME.ID` identifies the car in reports. Give each car a distinct ID within its server. `XCS.ELEVATOR_ID` identifies the XCS access point. Use an HTTPS base URL without an endpoint path. `STATUS_POLL_SECONDS` is clamped between 2 and 30 seconds. If the installation only receives commands, omit the key and set `STATUS_POLLING_ENABLED = false`. [Field defaults](/hera/reference/configuration#xcs-connection)
 
 ## Start and select the server
 
@@ -53,7 +53,7 @@ Reports include the indicated and tracked floors, travel direction, operating an
 | Resume | Clears the stop and rechecks recall and dispatch. A separate fault can still block travel. |
 | Inspect | Requests a fresh state report for the selected server. Requires reporting. |
 
-A local `onXCSCommandRejected` event identifies the rejected action. Confirm the resulting car state after issuing a dashboard command.
+`onXCSCommandRejected` identifies a rejected action. Confirm the resulting car state after issuing a dashboard command.
 
 ## Troubleshoot the connection
 
@@ -63,4 +63,4 @@ A local `onXCSCommandRejected` event identifies the rejected action. Confirm the
 | Reports work but commands fail | Messaging enable switch, location universe and Cloud messaging credentials. Look for `XCS command subscription failed` in server Output. |
 | Command reaches Hera and is rejected | Selected job ID and car, current service, floor, entrance and lockouts. Read `onXCSCommandRejected`. |
 
-[Local state reference](/hera/reference/events)
+[Hera state reference](/hera/reference/events)

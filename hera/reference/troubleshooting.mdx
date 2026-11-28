@@ -50,7 +50,7 @@ Check the leaf prefix, the local orientation and dimensions of `SCALE`, and the 
 
 ## Doors stop partway or the elevator goes out of service
 
-Use `onDoorFault` or `onMovementFault` to identify the affected cycle, then inspect server Output. Check the group hierarchy and scalers, door curve settings or the affected movement assembly. Repair the failure before restarting. XCS Resume clears the stop state only.
+Use `onDoorFault` or `onMovementFault` to identify the affected cycle, then inspect server Output. Check the group hierarchy and scalers, door curve settings or the affected movement assembly. Repair the failure before restarting.
 
 ## Doors remain open
 
@@ -86,7 +86,7 @@ Hold the car's destination button through closure of all entrances. A custom pan
 
 ## Floor labels or arrows are wrong
 
-Read the display text from `message.data.label.label` when present. Use numeric keys under `API.FLOOR_LABELS.FLOORS` and numeric door-group keys for prefixes and suffixes. Seed the initial state on connection. Use move direction for a travel arrow, queue direction for serving direction, and `indicator` or `indicatorCar` for lantern commands. [PI and lantern integration](/hera/integration/group-control-and-displays#floor-displays)
+Read the display text from `message.data.label.label` when present. Use numeric keys under `API.FLOOR_LABELS.FLOORS` and numeric door-group keys for prefixes and suffixes. Seed the initial state on connection. Use move direction for a travel arrow, queue direction for serving direction, and `indicator` or `indicatorCar` for lantern commands. [Position indicator and lantern integration](/hera/integration/group-control-and-displays#floor-displays)
 
 ## Sound or voice does not play
 
@@ -103,10 +103,6 @@ Check asset permissions, asset ID, volume, audible range and the entry's enable 
 | Accepted call has no arrival callback | Check for a same-floor car call that handled the entrance directly. Observe the door group for its resulting state. |
 
 [Controller API](/hera/integration/controller-api)
-
-## XCS has no status or remote control
-
-Check the published server and job ID, access point and location IDs, reporting settings and MessagingService credentials in the [XCS connection checklist](/hera/integration/xcs#troubleshoot-the-connection).
 
 ## Gather details for help
 

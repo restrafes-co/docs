@@ -8,10 +8,12 @@ Start with the supplied Hera model. It includes the server loader, `CONFIGURATIO
 
 ## Set up floors and entrances
 
+Floor models use numeric IDs, and their door groups match the car's entrances. With the default aliases, `F2` is a car button for floor `2` through the front entrance.
+
 Configure the [floor models, landing doors, and call stations](/hera/adding-floors) and add [car buttons](/hera/configuration/buttons#car-buttons) for the served floors and entrances. Use [Model structure](/hera/model-structure) for the car's required parts and door leaf names.
 
 ## Run and customize the elevator
 
 Configure `MAIN.PRIMARY_FLOOR`, `MOVE`, and `DOORS` as needed. The [configuration guide](/hera/configuration/overview) covers fixtures and service modes too.
 
-If Hera fails to start, check the first error in server Output. A server integration should [wait for a state response](/hera/integration/controller-api#connect-and-wait-for-startup) before issuing commands.
+The loader starts Hera when the server runs. If it fails to start, check the first error in server Output. A server integration should [wait for a state response](/hera/integration/controller-api#connect-and-wait-for-startup) before issuing commands.

@@ -64,7 +64,7 @@ Each call acquires a separate lock.
 | Only entrance 2 | `controller.floor.lock(2, {doorGroup = 2})` |
 | Calls using source `"car"`, including the built-in car panel | `controller.floor.lock(2, {source = "car"})` |
 | Only upward landing calls at entrance 1 | `controller.floor.lock(2, {source = "landing", doorGroup = 1, direction = 1})` |
-| Only calls originating as API requests, including Array and XCS calls | `controller.floor.lock(2, {source = "api"})` |
+| Only calls originating as API requests, including Array calls | `controller.floor.lock(2, {source = "api"})` |
 | Only the idle parking trip | `controller.floor.lock(2, {source = "parking"})` |
 
 Scope fields are combined. A rule with a source or direction restricts matching calls. To keep an entrance closed to manual opening as well, use a whole-floor or entrance-only lock. An entrance-only lock leaves parking eligible because a parking trip has no passenger entrance.

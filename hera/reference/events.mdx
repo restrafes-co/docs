@@ -125,7 +125,3 @@ These include `enabled` and `targetFloor`, except a direct rejected queue call c
 | `onIndependentServiceCommandRejected` | `command`, `reason`; a rejected queue call also includes `floor` and `source`. |
 
 Use the [service-control reference](/hera/reference/service-api#rejected-requests) to interpret rejection reasons.
-
-## XCS events
-
-`onXCSCommandRejected` includes `action` and `requestId`. It means the bridge did not accept that command in the current controller state. Dashboard reporting and remote actions are described in [Connect XCS](/hera/integration/xcs).

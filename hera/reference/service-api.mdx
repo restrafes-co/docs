@@ -73,7 +73,7 @@ api:Fire({
 })
 ```
 
-See [held-destination behavior](/hera/operation/independent-service#depart-with-a-held-destination) for the departure sequence.
+For a trip to another floor, the press selects the destination and closes the available entrances. Releasing before they are closed cancels departure and reopens them. See [independent service](/hera/operation/independent-service#depart-with-a-held-destination) for the full sequence.
 
 `queueAdd` with `source = "car"` can also choose a destination after the doors are closed. It does not represent a held floor button and is rejected while doors are open unless it matches the active held-floor selection.
 
@@ -100,7 +100,7 @@ local function setPhaseTwoDoorOpen(pressed)
 end
 ```
 
-Use `action = "close"` for Door Close. Use request `independentServiceDoorControl` for the independent-service version. See the door-control behavior for [fire service](/hera/operation/fire-service#release-a-control-early) and [independent service](/hera/operation/independent-service#use-a-separate-door-close-control).
+Use `action = "close"` for Door Close. Use request `independentServiceDoorControl` for the independent-service version. In Phase II, releasing early reverses the door stroke; in independent service, releasing Door Close early reopens the entrance. See the sequences for [fire service](/hera/operation/fire-service#release-a-control-early) and [independent service](/hera/operation/independent-service#use-a-separate-door-close-control).
 
 ## Observe the mode
 

@@ -16,7 +16,7 @@ icon: "book-open-text"
 | `floor` / `trueFloor` | Indicated floor and tracked floor, respectively. Both can change during movement. |
 | Move direction / queue direction | Travel direction and serving direction, respectively. Each uses `-1`, `0` and `1`. |
 | Call key | The floor, direction and door group that identify a queue entry. Multiple sources can share it. |
-| Call source | `"car"`, `"landing"` or `"api"` for passenger calls. Array and XCS submit `"api"` calls. |
+| Call source | `"car"`, `"landing"` or `"api"` for passenger calls. Array submits `"api"` calls. |
 | `API` | Server-local BindableEvent on each elevator for requests and state notifications. |
 | Extension | Per-elevator server ModuleScript under `extensions`, initialized with the controller object. |
 | Array | The group controller for shared hall stations. |

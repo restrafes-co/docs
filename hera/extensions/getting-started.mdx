@@ -42,7 +42,7 @@ return extension
 
 ## Door commands
 
-See [door methods](/hera/extensions/controller#doors) for command options and return values. Use the `open` state event to check full travel.
+`controller.door.open(group)` returns `true` when a requested group accepts the command. Omit `group` to request all available entrances. Use `onDoorStateChanged` with state `open` to confirm full travel. [Door methods](/hera/extensions/controller#doors)
 
 ## Receive just one event
 

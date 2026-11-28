@@ -1,10 +1,10 @@
 ---
 title: "Indicators and labels"
-description: "Set floor labels, PI update timing and car or hall lantern timing."
+description: "Set floor labels, position indicator update timing and car or hall lantern timing."
 icon: "panel-top"
 ---
 
-Configure PI text in `API.FLOOR_LABELS` and lantern timing in `API.INDICATOR`. Floor IDs remain numeric in the model and in calls.
+Configure position indicator text in `API.FLOOR_LABELS` and lantern timing in `API.INDICATOR`. Floor IDs remain numeric in the model and in calls.
 
 ## Floor labels
 
@@ -39,7 +39,7 @@ COMMON_PREFIX = { [1] = "" },
 COMMON_SUFFIX = { [1] = "", [2] = "R" },
 ```
 
-These suffixes produce `2` on the group-1 car button and `2R` on group 2. A floor entry with `IGNORE_PREFIX_SUFFIX = true` uses its label alone. A PI event can carry a floor label without an entrance suffix because it describes the car's floor indication.
+These suffixes produce `2` on the group-1 car button and `2R` on group 2. A floor entry with `IGNORE_PREFIX_SUFFIX = true` uses its label alone. A position indicator event can carry a floor label without an entrance suffix because it describes the car's floor indication.
 
 ## When the floor display changes
 
@@ -74,7 +74,7 @@ Set `FLOOR_UNLIT_TIME` or `CAR_UNLIT_TIME` in the same section. Both default to 
 
 ## Match chimes to lanterns
 
-`API.CHIME` controls accessory chime events. To signal a landing lantern and an external chime at the start of opening, set both landing timing entries to 2. Configure locally played chimes under `SOUNDS.CHIME`. [Sound and voice](/hera/configuration/sound-and-voice)
+`API.CHIME` controls accessory chime events. To signal a landing lantern and an external chime at the start of opening, set both landing timing entries to 2. Configure built-in chimes under `SOUNDS.CHIME`. [Sound and voice](/hera/configuration/sound-and-voice)
 
 ## Connect a display
 

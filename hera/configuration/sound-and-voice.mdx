@@ -4,7 +4,7 @@ description: "Set sound assets and cues for motors, fixtures, arrival chimes and
 icon: "volume-2"
 ---
 
-Set local playback in `SOUNDS` and `VOICE`. If an accessory plays the arrival chime, disable the internal chime to avoid duplicate audio.
+Configure Hera's built-in sounds and voice announcements in `SOUNDS` and `VOICE`. If an accessory plays the arrival chime, disable the built-in chime to avoid duplicate audio.
 
 ## Sound properties
 
@@ -43,7 +43,7 @@ If an asset does not play, check its permissions before increasing volume or rep
 
 ## Arrival chimes
 
-Configure `SOUNDS.CHIME.DATA_CAR` and `DATA_FLOOR` with `UP` and `DOWN` clips. `SOUNDS.CHIME.INTERNAL_ENABLED` controls local playback. Set local timing in `SOUNDS.CHIME` and accessory event timing in `API.CHIME`. [Timing table](/hera/configuration/indicators#when-lanterns-turn-on)
+Configure `SOUNDS.CHIME.DATA_CAR` and `DATA_FLOOR` with `UP` and `DOWN` clips. `SOUNDS.CHIME.INTERNAL_ENABLED` controls built-in playback. Set built-in chime timing in `SOUNDS.CHIME` and accessory event timing in `API.CHIME`. [Timing table](/hera/configuration/indicators#when-lanterns-turn-on)
 
 ### Use part of an audio asset
 
@@ -53,12 +53,12 @@ For a clip within a longer recording, set its `START` and `END` in seconds. Set 
 
 ```lua
 ENABLED = true,
-PRESET = "eve-beta-v2",
+PRESET = "sample",
 VOLUME = 0.15,
 PITCH = 1,
 ```
 
-Hera supplies the `sample`, `eve-beta-v1` and `eve-beta-v2` presets. `sample` is the default. Each preset supplies vocabulary audio and timestamps; choose announcements under `VOICE.DATA.CUES`.
+The `sample` preset supplies vocabulary audio and timestamps. Choose announcements under `VOICE.DATA.CUES`.
 
 ## Choose announcements
 
@@ -93,7 +93,48 @@ An event entry must be enabled to play. The separate `SOUNDS.ON_DOOR_OBSTRUCTION
 
 Floor announcements are separate from display labels. A button displaying `L` does not automatically make the voice say "Lobby." Floors without a usable custom cue fall back to the controller's numbered-floor phrase, which still requires matching vocabulary tokens.
 
-Placeholders `{current-floor}`, `{move-direction}`, and `{queue-direction}` insert the corresponding numeric value. If you use them, provide vocabulary entries for those values; they do not automatically turn `1` into `GOING-UP`.
+Placeholders `{current-floor}`, `{move-direction}`, and `{queue-direction}` insert the corresponding numeric value. The vocabulary must contain a matching token; for example, `1` does not automatically become `GOING-UP`.
+
+## Sample voice tokens
+
+Use these case-sensitive tokens in `CUSTOM_CUE`.
+
+| Token | Phrase |
+| --- | --- |
+| `ELEVATOR` | Elevator |
+| `FLOOR` | Floor |
+| `TO-FLOOR` | To floor |
+| `ON-YOUR-RIGHT` | On your right |
+| `ON-YOUR-LEFT` | On your left |
+| `AHEAD` | Ahead |
+| `BEHIND` | Behind |
+| `AND-AHEAD` | And ahead |
+| `AND-BEHIND` | And behind |
+| `GOING-UP`, `MOTOR-START-UP` | Going up |
+| `GOING-DOWN`, `MOTOR-START-DOWN` | Going down |
+| `DOOR-OBSTRUCTION` | Door obstruction |
+| `DOORS-OPENING` | Doors opening |
+| `DOORS-CLOSING` | Doors closing |
+| `SUB-BASEMENT` | Sub-basement |
+| `BASEMENT` | Basement |
+| `PARKING` | Parking |
+| `GARAGE` | Garage |
+| `RESTAURANT` | Restaurant |
+| `PENTHOUSE` | Penthouse |
+| `GROUND-FLOOR` | Ground floor |
+| `GROUND-LEVEL` | Ground level |
+| `LOBBY` | Lobby |
+| `TOWER-LEVEL` | Tower level |
+| `MAIN-FLOOR` | Main floor |
+| `PARKING-LEVEL` | Parking level |
+| `SUB-LEVEL` | Sub-level |
+| `1-ORDINAL`–`20-ORDINAL` | First through twentieth |
+| `30-ORDINAL`–`100-ORDINAL` | Thirtieth through one hundredth, in increments of ten |
+| `1-CARDINAL`–`20-CARDINAL` | One through twenty |
+| `30-CARDINAL`–`100-CARDINAL` | Thirty through one hundred, in increments of ten |
+| `A`–`Z` | Individual letters |
+
+Combine tokens for other numbers. For example, `20-CARDINAL 1-ORDINAL FLOOR` announces the twenty-first floor.
 
 ## Use your own recording
 
