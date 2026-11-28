@@ -27,7 +27,7 @@ If Output reports an incomplete package or product authorization failure, check 
 
 | Symptom | Check |
 | --- | --- |
-| No initialization log | Install the ModuleScript directly under the lowercase `Elevator/extensions` Folder and restart Play. |
+| No initialization log | Install the ModuleScript directly under `Elevator/extensions` and restart Play. |
 | `Expected a table with init(controller)` | Return a table with an `init` function that receives the controller. Use dot calls. |
 | Lock setup throws | Check the floor, served entrance and scope keys. Failed initialization releases the module's Hera subscriptions and acquired locks. |
 | `door.open()` or `door.close()` returns false | Check service, stop or fault state, alignment, group availability, lock, nudge and obstruction. |

@@ -37,7 +37,13 @@ Door commands return `true` when at least one group accepts the request. Manual 
 | `isLocked(floor, scope?)` | Checks registered extension rules for a match against the supplied fields. |
 | `onChanged(listener)` | Subscribes to `onFloorChanged`. The payload contains `floor` and can include `label`. |
 
-A lock scope accepts `doorGroup`, `source` and `direction`. Sources are `"car"`, `"landing"`, `"api"` and `"parking"`. Directions are `-1`, `0` and `1`. An omitted field on a rule matches any value. [Lockout examples and release behavior](/hera/extensions/floor-lockouts)
+| Lock scope field | Values |
+| --- | --- |
+| `doorGroup` | A numeric entrance group. |
+| `source` | `"car"`, `"landing"`, `"api"` or `"parking"`. |
+| `direction` | `-1` for Down, `0` for neutral or `1` for Up. |
+
+An omitted field on a rule matches any value. [Lockout examples and release behavior](/hera/extensions/floor-lockouts)
 
 ## Calls
 
@@ -47,7 +53,14 @@ A lock scope accepts `doorGroup`, `source` and `direction`. Sources are `"car"`,
 | `cancel(floor, direction, doorGroup)` | Returns a result table for cancellation of the matching queue entry. A moving car can finish braking before removal. While Phase I is active, returns `fire_service_active`. |
 | `onChanged(listener)` | Subscribes to `onQueueChanged`. Read `data.queue` for the updated queue. |
 
-`add` defaults to source `"api"` and computes direction from the tracked floor to the destination. If you omit `doorGroup`, Hera selects the lowest available group that the call may use. Pass an explicit group when the caller needs a particular entrance.
+| Option for `controller.call.add` | Behavior |
+| --- | --- |
+| `source` | `"api"`, `"car"` or `"landing"`; defaults to `"api"`. |
+| `direction` | Defaults to the direction from the tracked floor to the destination. |
+| `doorGroup` | Defaults to the lowest available group the call may use. |
+| `accessibility` | Set to `true` for extended door timers. |
+
+Pass an explicit `doorGroup` when the caller needs a particular entrance.
 
 ```lua
 local result = controller.call.add(2, {
@@ -61,7 +74,7 @@ if not result.success then
 end
 ```
 
-Call sources are `"api"`, `"car"` and `"landing"`. Pass `accessibility = true` for extended door timers. A duplicate returns `success = true` and `duplicate = true`. Rejections include `floor_locked`, `invalid_floor`, `invalid_door_group` and service-specific reasons. Use the door event for the group's fully open state.
+A duplicate returns `success = true` and `duplicate = true`. Rejections include `floor_locked`, `invalid_floor`, `invalid_door_group` and service-specific reasons. Use the door event for the group's fully open state.
 
 ## Events
 

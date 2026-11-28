@@ -4,11 +4,7 @@ description: "Required instance paths, stopping and weld datums, and door leaf n
 icon: "folder-tree"
 ---
 
-Use the names and paths below when building or copying an assembly. Leading dots are part of the instance names. Restart Play after changing the hierarchy.
-
 ## Elevator root
-
-The elevator model contains these objects:
 
 | Object | Purpose |
 | --- | --- |
@@ -26,7 +22,7 @@ The elevator model contains these objects:
 | `FLOORS/<floor>/LEVEL_MAIN` | The center Y is the car's stopping height at that landing. |
 | Door group's `LEVEL` | The weld datum for that door group. |
 
-When copying a landing, preserve the offsets between the stopping datum, weld datum, and sill.
+Preserve the offsets between the stopping datum, weld datum, and sill.
 
 Name floors with canonical integers such as `-1`, `0` or `3`. Numbers and `LEVEL_MAIN` heights must both increase from bottom to top. Skipped numbers are fine. Use [floor labels](/hera/configuration/indicators) for names like `L` or `P1`.
 
@@ -41,7 +37,7 @@ With the default front and rear layout:
 | `1` | Front |
 | `2` | Rear |
 
-A landing with only group `2` is rear-only. See [Floors and entrances](/hera/adding-floors) to add an entrance.
+A landing with only group `2` is rear-only. See [Floors and entrances](/hera/adding-floors) for the landing structure.
 
 ## Door leaves and travel distance
 
@@ -54,7 +50,7 @@ Place each leaf model directly under the group's `DOORS` model. Put its `SCALE` 
 | `DU` | Up | `SCALE.Size.Y` |
 | `DD` | Down | `SCALE.Size.Y` |
 
-The integer suffix is the travel multiplier. `DL1` travels one scaler width left and `DR2` travels two scaler widths right. Use whole-number suffixes.
+The integer suffix is the travel multiplier. `DL1` travels one scaler width left and `DR2` travels two scaler widths right.
 
 For a center-opening pair, start with `DL1` and `DR1`. Keep the scaler's orientation aligned with the assembly. If a panel travels too far, check its scaler size and name before changing door speed.
 
@@ -78,4 +74,4 @@ Place `COUNTERWEIGHT` beside `CAR` and give it a `.MAIN` reference. Enable its m
 
 ## Objects Hera creates
 
-Hera creates `API`, `LEGACY`, welds and motor objects at runtime. Install your own ModuleScripts in the permanent lowercase `extensions` folder under the elevator root. [Write an extension](/hera/extensions/getting-started)
+Hera creates `API`, `LEGACY`, welds and motor objects at runtime. Install your own ModuleScripts in the `extensions` folder under the elevator root. [Write an extension](/hera/extensions/getting-started)

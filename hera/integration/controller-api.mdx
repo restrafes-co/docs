@@ -104,11 +104,11 @@ end)
   An accepted same-floor `"car"` request can operate the doors directly without an arrival callback. Use a matching door-state observation if your car panel integration needs confirmation.
 </Note>
 
-The example uses source `"api"` and disposes of the callback after its outcome or a 120-second timeout. The timeout only disposes of the listener. Use `queueRemove` to withdraw the call.
+The 120-second timeout disposes of the listener; it does not withdraw the call. Use `queueRemove` to withdraw it.
 
 ## Read current state
 
-`snapshot.states` contains movement, queue and service state. `snapshot.doorStates` is a separate table keyed by numeric group. A state read is useful on connection and after reconnecting an accessory. Follow subsequent events for changes. [Fields and event names](/hera/reference/events)
+`snapshot.states` contains movement, queue and service state. `snapshot.doorStates` is a separate table keyed by numeric group. Follow subsequent events for changes. [Fields and event names](/hera/reference/events)
 
 ## Remove a call
 

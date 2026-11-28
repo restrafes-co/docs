@@ -4,11 +4,11 @@ description: "Set floor labels, PI update timing and car or hall lantern timing.
 icon: "panel-top"
 ---
 
-Configure PI text in `API.FLOOR_LABELS` and lantern timing in `API.INDICATOR`. Keep floor IDs numeric in the model and in calls.
+Configure PI text in `API.FLOOR_LABELS` and lantern timing in `API.INDICATOR`. Floor IDs remain numeric in the model and in calls.
 
 ## Floor labels
 
-Keep floor model names numeric. To display `B` for floor `-1` and `L` for floor `1`, edit `API.FLOOR_LABELS`:
+To display `B` for floor `-1` and `L` for floor `1`, edit `API.FLOOR_LABELS`:
 
 ```lua
 FLOOR_LABELS = {
@@ -43,7 +43,7 @@ These suffixes produce `2` on the group-1 car button and `2R` on group 2. A floo
 
 ## When the floor display changes
 
-`API.FLOOR.FLOOR_CHANGE_TIME` controls `onFloorChanged`:
+`API.FLOOR.FLOOR_CHANGE_TIME` controls `onFloorChanged`.
 
 | `API.FLOOR.FLOOR_CHANGE_TIME` | Floor indication |
 | --- | --- |

@@ -8,8 +8,6 @@ Set local playback in `SOUNDS` and `VOICE`. If an accessory plays the arrival ch
 
 ## Sound properties
 
-Use the properties present in the sound entry you are editing. Not every sound has every property.
-
 | Property | Purpose |
 | --- | --- |
 | `ENABLED` | Enables an optional sound. Some entries use category switches instead. |
@@ -41,19 +39,17 @@ If an asset does not play, check its permissions before increasing volume or rep
 
 `ON_BUTTON_PRESS` has separate `HALL`, `CARCALL`, `DOOR_CONTROL`, and `ALARM` switches. Enable the category you want in addition to choosing its sound.
 
-Motor audio follows movement. `CAR_MOTOR` and `COUNTERWEIGHT_MOTOR` use `DIVIDER` to scale pitch; `DOOR_MOTOR` uses `PEAK_PITCH`. Keep dividers positive.
+`CAR_MOTOR` and `COUNTERWEIGHT_MOTOR` use `DIVIDER` to scale pitch; `DOOR_MOTOR` uses `PEAK_PITCH`. Keep dividers positive.
 
 ## Arrival chimes
 
-Configure `SOUNDS.CHIME.DATA_CAR` and `DATA_FLOOR` with `UP` and `DOWN` clips. `SOUNDS.CHIME.INTERNAL_ENABLED` controls local playback. Set local timing in `SOUNDS.CHIME` and accessory event timing in `API.CHIME`. An accessory should handle or ignore `chime` and `chimeCar` directly. [Timing table](/hera/configuration/indicators#when-lanterns-turn-on)
+Configure `SOUNDS.CHIME.DATA_CAR` and `DATA_FLOOR` with `UP` and `DOWN` clips. `SOUNDS.CHIME.INTERNAL_ENABLED` controls local playback. Set local timing in `SOUNDS.CHIME` and accessory event timing in `API.CHIME`. [Timing table](/hera/configuration/indicators#when-lanterns-turn-on)
 
 ### Use part of an audio asset
 
 For a clip within a longer recording, set its `START` and `END` in seconds. Set `REPEATS = 0` for one play. Check that the experience has access to the audio asset and that the end lies after the start.
 
 ## Enable voice with a preset
-
-Edit these entries in `VOICE`:
 
 ```lua
 ENABLED = true,
@@ -62,9 +58,7 @@ VOLUME = 0.15,
 PITCH = 1,
 ```
 
-Hera supplies the `sample`, `eve-beta-v1` and `eve-beta-v2` presets. `sample` is the default. Choose cues from the selected preset's vocabulary.
-
-The preset supplies the vocabulary audio and timestamps. You still choose announcements under `VOICE.DATA.CUES`.
+Hera supplies the `sample`, `eve-beta-v1` and `eve-beta-v2` presets. `sample` is the default. Each preset supplies vocabulary audio and timestamps; choose announcements under `VOICE.DATA.CUES`.
 
 ## Choose announcements
 
@@ -87,9 +81,17 @@ CUES = {
 
 Cue tokens are separated by spaces. Their spelling must match the selected vocabulary. `{wait-1}` inserts a one-second pause; `{wait-0.5}` inserts half a second.
 
-Active event entries include `DOORS_OPENING`, `DOORS_CLOSING`, `QUEUE_UP`, `QUEUE_DOWN`, `QUEUE_NONE`, `MOVE_UP_START`, `MOVE_UP_STOP`, `MOVE_DOWN_START` and `MOVE_DOWN_STOP`. An event entry must be enabled to play. For the standard sensor obstruction warning, use `SOUNDS.ON_DOOR_OBSTRUCTION`. `DOOR_OBSTRUCTION` is an unused voice cue in the template.
+| Event entries | When they play |
+| --- | --- |
+| `DOORS_OPENING`, `DOORS_CLOSING` | Door opening or closing. |
+| `DOOR_OBSTRUCTION` | A player obstructs a door while it is open or closing in normal service, before nudging. |
+| `QUEUE_UP`, `QUEUE_DOWN`, `QUEUE_NONE` | Doors finish opening; the cue matches the current serving direction. |
+| `MOVE_UP_START`, `MOVE_DOWN_START` | Upward or downward travel starts. |
+| `MOVE_UP_STOP`, `MOVE_DOWN_STOP` | The car begins slowing for its destination. |
 
-Floor announcements are separate from display labels. A button displaying `L` will not automatically make the voice say "Lobby." Add that floor's cue explicitly. Floors without a usable custom cue fall back to the controller's numbered-floor phrase, which still requires matching vocabulary tokens.
+An event entry must be enabled to play. The separate `SOUNDS.ON_DOOR_OBSTRUCTION` setting controls the obstruction sound.
+
+Floor announcements are separate from display labels. A button displaying `L` does not automatically make the voice say "Lobby." Floors without a usable custom cue fall back to the controller's numbered-floor phrase, which still requires matching vocabulary tokens.
 
 Placeholders `{current-floor}`, `{move-direction}`, and `{queue-direction}` insert the corresponding numeric value. If you use them, provide vocabulary entries for those values; they do not automatically turn `1` into `GOING-UP`.
 
@@ -106,4 +108,4 @@ If the lobby clip spans 1.2 to 2.0 seconds, add this entry to `VOCABULARY_TIMEST
 LOBBY = { START = 1.2, END = 2.0 },
 ```
 
-A token can include `ID` to use a separate audio asset instead of the shared vocabulary recording. Use real timings from your recording and keep `END` greater than `START`.
+A token can include `ID` to use a separate audio asset instead of the shared vocabulary recording. `END` must be greater than `START`.

@@ -8,17 +8,7 @@ This example requests the first available entrance on `onReady` and logs when it
 
 ## Install the ModuleScript
 
-<Steps>
-  <Step title="Find the elevator">
-    Stop the Studio playtest. In Explorer, find the elevator model that contains `CONFIGURATION`, `CAR` and `FLOORS`.
-  </Step>
-  <Step title="Create the extensions folder">
-    Add a Folder named `extensions` directly under that model. Use lowercase.
-  </Step>
-  <Step title="Create the ModuleScript">
-    Add a ModuleScript named `WelcomeDoor` directly inside the folder. Replace its contents with the example below.
-  </Step>
-</Steps>
+Extensions are ModuleScripts directly inside the `extensions` folder under the elevator model. This example uses a ModuleScript named `WelcomeDoor`.
 
 ```text
 Elevator
@@ -50,9 +40,9 @@ end
 return extension
 ```
 
-## Run it
+## Door commands
 
-Start Play with the car level. In server **Output**, verify the initialization log and the group and floor in the open log. Use `controller.door.open(2)` for group 2 or omit the argument to request all available groups.
+Use `controller.door.open(2)` for group 2 or omit the argument to request all available groups.
 
 Use the `door.open` return value to check acceptance and the `open` state event to check full travel.
 
@@ -60,7 +50,7 @@ Use the `door.open` return value to check acceptance and the `open` state event 
 
 The optional `extension.event(name, data, controller)` receives each named Hera event on this elevator, including `onReady`. The data is a copy and the controller is the same one passed to `init`. The hook is connected before `init` runs. If `init` yields, events can arrive while it is waiting.
 
-For an extension that only follows floor changes, the entire ModuleScript can be shorter. The listener receives the event data directly.
+To follow floor changes, subscribe with `controller.floor.onChanged`. The listener receives the event data directly.
 
 ```lua
 return {
@@ -76,6 +66,6 @@ The displayed floor can advance during travel. For a boarding display, also chec
 
 ## Lifetime and cleanup
 
-Hera discovers direct ModuleScript children at startup. Restart Play after installing a module. Put car-specific setup in `init`; return a cleanup function for any Roblox connections or other resources you own. Hera releases locks and subscriptions acquired through the controller when the elevator is destroyed or initialization fails.
+Hera discovers direct ModuleScript children at startup. Put car-specific setup in `init`; return a cleanup function for any Roblox connections or other resources you own. Hera releases locks and subscriptions acquired through the controller when the elevator is destroyed or initialization fails.
 
 If nothing appears in Output, check the folder name and nesting, and that your module returns a table containing `init`. A warning with the ModuleScript's full path identifies the extension that failed. [Build a floor lockout](/hera/extensions/floor-lockouts) · [Controller methods](/hera/extensions/controller)

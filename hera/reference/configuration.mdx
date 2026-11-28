@@ -4,7 +4,7 @@ description: "Defaults and allowed values for the Hera configuration table."
 icon: "list-tree"
 ---
 
-These are Hera's defaults. The supplied `CONFIGURATION` can override them. Timers and delays are in seconds unless specified. Distances are in studs and motion rates use controller units. [Configuration guide](/hera/configuration/overview)
+Timers and delays are in seconds unless specified. Distances are in studs and motion rates use controller units. [Configuration guide](/hera/configuration/overview)
 
 | To adjust | Section |
 | --- | --- |
@@ -157,8 +157,6 @@ These categories live in `BUTTONS`: `CAR`, `HALL`, `DOOR_CONTROL`, and `ALARM`.
 | `LIT_ON_CLICK_DURATION` | `0.75` | Brief press-feedback duration. |
 | `TRANSITION_DURATION` | Runtime fallback `0.1` | Color-transition duration. |
 
-Category-specific entries:
-
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `BUTTONS.DOOR_CONTROL.LIT_ON_DOOR_MOVE` | `true` | Keeps door-control lights active with door movement. |
@@ -169,8 +167,6 @@ The car's ordinary floor-button release timer reads `BUTTONS.HALL.LIT_ON_CLICK_D
 See [Buttons](/hera/configuration/buttons).
 
 ## Sounds
-
-Sound entries use the following properties where applicable.
 
 | Property | Meaning |
 | --- | --- |
@@ -209,8 +205,6 @@ Paths start with `SOUNDS.CHIME`.
 | `DATA_FLOOR.UP`, `DATA_FLOOR.DOWN` | Supplied audio IDs | Direction-specific landing recordings. |
 
 Each direction entry can contain `SOUND`, `START`, `END`, and `REPEATS`. `START` defaults to `0`, `END` to the full recording length, and `REPEATS` to `0` extra plays. Keep start/end within the recording and end after start.
-
-For `*_CHIME_TIME`, choose the phase when the chime should play:
 
 | `*_CHIME_TIME` | Chime phase |
 | --- | --- |

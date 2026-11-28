@@ -6,7 +6,14 @@ icon: "siren"
 
 ## Configure recall
 
-Under `FIRE_SERVICE`, set `ENABLED = true`, `RECALL_FLOOR`, `ALTERNATE_RECALL_FLOOR` and the preferred `DOOR_GROUP`. Use numeric floor IDs from `FLOORS`. Omit `RECALL_FLOOR` to use `MAIN.PRIMARY_FLOOR`. Hera falls back to an available group if the preferred one is absent at recall.
+| Setting in `FIRE_SERVICE` | Effect |
+| --- | --- |
+| `ENABLED` | Allows fire-service requests when `true`. |
+| `RECALL_FLOOR` | Normal recall floor. Defaults to `MAIN.PRIMARY_FLOOR` when omitted. |
+| `ALTERNATE_RECALL_FLOOR` | Alternate recall floor. |
+| `DOOR_GROUP` | Preferred recall entrance. Hera uses an available group if it is absent at recall. |
+
+Recall floors use numeric IDs from `FLOORS`.
 
 ## Connect the controls
 
@@ -14,9 +21,7 @@ Send mode and constant-pressure inputs from the server. The Phase I control sele
 
 ## Phase I recall
 
-1. Turn off independent service, then enable Phase I and select the normal or alternate recall floor.
-2. Verify cancellation of ordinary calls. A moving car can brake at an intermediate landing with its doors closed before running to recall.
-3. At recall, verify the selected group opens and holds.
+Turn off independent service, then enable Phase I and select the normal or alternate recall floor. Hera cancels ordinary calls. A moving car can brake at an intermediate landing with its doors closed before running to recall. At recall, the selected entrance opens and holds.
 
 <Note>
   Extension floor locks yield to fire service. A stopped or faulted car can still be unable to recall. Read `onFireServiceCommandRejected` for the command and reason.

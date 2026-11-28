@@ -4,49 +4,35 @@ description: "Wire shared hall stations and connect accessories to Hera car even
 icon: "panels-top-left"
 ---
 
-## ERSA group control
+## Array group control
 
-ERSA assigns shared hall calls to eligible cars. Each car runs its own Hera core and queue, with acceptance and cancellation callbacks.
+Array assigns shared hall calls to eligible cars. Each car runs its own Hera core and queue, with acceptance and cancellation callbacks.
 
 ### Set up a group
 
-```text
-GroupController
-├── CONFIGURATION
-├── Loader
-├── ELEVATORS
-│   ├── ElevatorA
-│   └── ElevatorB
-└── CALLBUTTONS
-    └── 2
-        └── .BUTTONS
-            └── F
-                └── U
-                    └── BUTTON
-```
+| Child of the group controller | Purpose |
+| --- | --- |
+| `CONFIGURATION` | Array settings, including entrance aliases. |
+| Loader | Starts Array. |
+| `ELEVATORS` | Contains the complete car models. |
+| `CALLBUTTONS` | Contains shared hall stations grouped by floor. |
 
-Move each complete car under `ELEVATORS`. Use the supplied ERSA loader and configuration. Match the station aliases to the car group IDs in the bank's `MISCELLANEOUS.DOOR_GROUP_ALIASES`. The example registers an Up call at floor 2 for alias `F`. Use `D` for Down or `N` for neutral. A direct part named `LED` carries the station lamp. With no `LED`, ERSA uses `BUTTON`.
+Match station aliases to the car group IDs in `MISCELLANEOUS.DOOR_GROUP_ALIASES`. For example, `CALLBUTTONS/2/.BUTTONS/F/U/BUTTON` registers an Up call at floor `2` for entrance alias `F`. Use `D` for Down or `N` for neutral. A direct part named `LED` carries the station lamp; without one, Array uses `BUTTON`.
 
 ### Call assignment
 
-ERSA ranks eligible cars by service at the calling floor, compatible approach, then idle availability. It prefers the closer car within each rank. A rejected or cancelled assignment can fall through to another eligible car. ERSA submits source `"api"`.
+Array ranks eligible cars by service at the calling floor, compatible approach, then idle availability. It prefers the closer car within each rank. A rejected or cancelled assignment can fall through to another eligible car. Array submits source `"api"`.
 
-The bank's `API` publishes `carAssigned` with `car`, `floor`, `direction` and `doorGroup`. The station lamp clears at pickup. If ERSA exhausts the eligible cars, it publishes `onMultibayError` with the call key and reason.
+The bank's `API` publishes `carAssigned` with `car`, `floor`, `direction` and `doorGroup`. The station lamp clears at pickup. If Array exhausts the eligible cars, it publishes `onMultibayError` with the call key and reason.
 
 ## Hall lanterns
 
-A landing lantern uses the `indicator` event. The supplied lantern controller identifies the floor, entrance alias, and direction:
+A landing lantern uses the `indicator` event. The supplied lantern controller identifies the floor, entrance alias, and direction. For a front entrance at floor `2`:
 
-```text
-Lanterns
-└── 2
-    └── F
-        └── LANTERNS
-            ├── U
-            │   └── LED
-            └── D
-                └── LED
-```
+| Path under `Lanterns` | Purpose |
+| --- | --- |
+| `2/F/LANTERNS/U/LED` | Up lantern. |
+| `2/F/LANTERNS/D/LED` | Down lantern. |
 
 A lantern controller that reads car aliases from a ModuleScript named `Settings` uses `ELEVATOR_MODEL` for the car and `LANTERNS_MODEL` for the fixture container. If your car uses `CONFIGURATION`, use a compatible accessory or subscribe directly to `indicator`.
 

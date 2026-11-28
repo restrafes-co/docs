@@ -4,11 +4,15 @@ description: "Set the motion profile, leveling and pre-opening in MOVE."
 icon: "move-vertical"
 ---
 
-Set the `LEVEL_MAIN` heights before tuning `MOVE`.
-
 ## Travel speed and starting
 
-Set `MOVE.MOTOR_SPEED` for top speed in controller units. Under `MOVE.MOTOR_START_SETTINGS`, set `UP_DELAY` and `DOWN_DELAY` in seconds, then `ACCELERATION_RATE_UP` and `ACCELERATION_RATE_DOWN` for the two directions.
+| Setting | Effect |
+| --- | --- |
+| `MOVE.MOTOR_SPEED` | Top speed in controller units. |
+| `MOVE.MOTOR_START_SETTINGS.UP_DELAY` | Start delay when travelling up, in seconds. |
+| `MOVE.MOTOR_START_SETTINGS.DOWN_DELAY` | Start delay when travelling down, in seconds. |
+| `MOVE.MOTOR_START_SETTINGS.ACCELERATION_RATE_UP` | Acceleration when travelling up. |
+| `MOVE.MOTOR_START_SETTINGS.ACCELERATION_RATE_DOWN` | Acceleration when travelling down. |
 
 ## Slowing and leveling
 
@@ -22,7 +26,7 @@ Set `MOVE.MOTOR_SPEED` for top speed in controller units. Under `MOVE.MOTOR_STAR
 | `MOTOR_STOP_SETTINGS.DECELERATION_RATE_UP` and `DECELERATION_RATE_DOWN` | Set slowing for each direction. Both default to `0.025`. |
 | `LEVELING_SPEED` | Controls the final approach to the platform-center height. Keep it positive and at or below `MOTOR_SPEED`. |
 
-If the stop error is isolated to one landing, check its datum before retuning the profile. [Movement limits and defaults](/hera/reference/configuration#movement)
+[Movement limits and defaults](/hera/reference/configuration#movement)
 
 ## Movement engine
 
@@ -33,7 +37,11 @@ If the stop error is isolated to one landing, check its datum before retuning th
 
 ## Pre-opening
 
-`PREDOORS_ENABLED` allows a normal-service entrance to begin opening during final leveling, within `PREDOORS_OFFSET` of its landing. `PREDOORS_IGNORE_DOOR_OPEN_DELAY` controls whether pre-opening bypasses the normal arrival opening delay.
+| Setting in `MOVE` | Effect |
+| --- | --- |
+| `PREDOORS_ENABLED` | Allows a normal-service entrance to open during final leveling. |
+| `PREDOORS_OFFSET` | Distance from the landing at which pre-opening can begin. |
+| `PREDOORS_IGNORE_DOOR_OPEN_DELAY` | Controls whether pre-opening bypasses the normal arrival opening delay. |
 
 ## Counterweight and sheaves
 

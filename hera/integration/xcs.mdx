@@ -15,7 +15,7 @@ Create or select an Elevator access point at the correct organization and locati
 
 ## Fill in Hera configuration
 
-In `ServerScriptService`, create a ModuleScript named `HeraXCSSecrets` that returns the organization API key. Reference it when the server loader requires `CONFIGURATION`.
+The example uses a `HeraXCSSecrets` ModuleScript in `ServerScriptService` that returns the organization API key. The server loader references it when requiring `CONFIGURATION`.
 
 <Warning>
   Keep the key value out of the elevator model in `Workspace`.

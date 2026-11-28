@@ -4,7 +4,7 @@ description: "Set car and landing door profiles, dwell, reversals and nudging."
 icon: "panel-left-open"
 ---
 
-Use `DOORS` for the car and landing operator profiles and their timing. Use the leaf's [`SCALE` and suffix](/hera/model-structure#door-leaves-and-travel-distance) to adjust stroke.
+The leaf's [`SCALE` and suffix](/hera/model-structure#door-leaves-and-travel-distance) determine its stroke.
 
 ## Choose the movement method
 
@@ -24,20 +24,33 @@ Use `DOORS` for the car and landing operator profiles and their timing. Use the 
 | Stagger a car or landing motor start | `CAR_OPEN_DELAY`, `FLOOR_OPEN_DELAY`, `CAR_CLOSE_DELAY`, `FLOOR_CLOSE_DELAY` |
 
 <Note>
-  For methods 2 and 3, smaller speed values give faster panel travel. Compare the car and landing panels together before tuning their delays.
+  For methods 2 and 3, smaller speed values give faster panel travel.
 </Note>
 
 ## Time with the doors open
 
-`TIMER_LENGTH` sets normal dwell in seconds. `REOPEN_TIMER_LENGTH` sets dwell after a reopen and defaults to `TIMER_LENGTH`. For scripted calls with `accessibility = true`, set `ACCESSIBILITY_TIMER_LENGTH` and `ACCESSIBILITY_NUDGE_TIMER_LENGTH` at or above their normal counterparts. Hera applies the difference as an extension to the active timer.
+| Setting in `DOORS` | Effect |
+| --- | --- |
+| `TIMER_LENGTH` | Normal dwell in seconds. |
+| `REOPEN_TIMER_LENGTH` | Dwell after a reopen; defaults to `TIMER_LENGTH`. |
+| `ACCESSIBILITY_TIMER_LENGTH` | Extended dwell target for a scripted call with `accessibility = true`. |
+| `ACCESSIBILITY_NUDGE_TIMER_LENGTH` | Extended nudge timeout target for the same call. |
+
+Set the accessibility values at or above their normal counterparts. Hera applies the difference as an extension to the active timer.
 
 ## Opening and reversal delays
 
-`OPEN_DELAY` delays normal arrival opening. `REOPEN_DELAY` and `RECLOSE_DELAY` control the wait when reversing direction. If pre-opening is enabled, check `MOVE.PREDOORS_IGNORE_DOOR_OPEN_DELAY` too.
+| Setting in `DOORS` | Effect |
+| --- | --- |
+| `OPEN_DELAY` | Delays normal arrival opening. |
+| `REOPEN_DELAY` | Delays reversal from closing to opening. |
+| `RECLOSE_DELAY` | Delays reversal from opening to closing. |
+
+`MOVE.PREDOORS_IGNORE_DOOR_OPEN_DELAY` determines whether pre-opening bypasses `OPEN_DELAY`.
 
 ## Obstruction sensors
 
-`SENSOR_ENABLED` enables obstruction detection. The hold mode determines what happens to the normal timer:
+`SENSOR_ENABLED` enables obstruction detection.
 
 | `DOORS.TIMER_HOLD_MODE` | On obstruction |
 | --- | --- |

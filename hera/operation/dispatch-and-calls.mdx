@@ -32,6 +32,11 @@ Pass `accessibility = true` on a scripted call to apply the [extended timers](/h
 
 ## Dispatch settings
 
-`QUEUE.PROCESS_DELAY` defaults to one second. Hera rechecks the selected call, doors and car availability before starting. `QUEUE.RESET_DIRECTION_ON_FINAL_CAR_CALL` can return the serving direction to neutral after the final car call.
+| Setting | Effect |
+| --- | --- |
+| `QUEUE.PROCESS_DELAY` | Delay before processing queued travel. Defaults to one second. |
+| `QUEUE.RESET_DIRECTION_ON_FINAL_CAR_CALL` | Can return the serving direction to neutral after the final car call. |
+
+Hera rechecks the selected call, doors and car availability before starting.
 
 For dispatch under recall, Phase II or independent service, see [Service modes](/hera/operation/fire-and-independent-service).

@@ -4,15 +4,15 @@ description: "Configure independent service and use constant-pressure car contro
 icon: "user-round-cog"
 ---
 
-Set `INDEPENDENT_SERVICE.ENABLED = true` and choose the preferred `DOOR_GROUP`. With the car stationary and fire service off, enable independent service from the key switch or a [server-side panel](/hera/reference/service-api#independent-service-requests). Confirm that the queue clears, the entrance opens and `states.service` becomes `"independent"`.
+Set `INDEPENDENT_SERVICE.ENABLED = true` and choose the preferred `DOOR_GROUP`. With the car stationary and fire service off, enable independent service from the key switch or a [server-side panel](/hera/reference/service-api#independent-service-requests). The queue clears, the entrance opens and `states.service` becomes `"independent"`.
 
 ## Depart with a held destination
 
-1. Hold the car's destination button until every entrance is fully closed, then release.
-2. At arrival, verify the destination's selected entrance opens and holds.
-3. Repeat and release the destination during closing. Hera cancels the departure and reopens the available entrances. An explicit Door Open also cancels a pending held-floor departure.
+Hold the car's destination button until every entrance is fully closed, then release. At arrival, the selected entrance opens and holds.
 
-On a front-and-rear car, verify both groups close before departure. A custom car panel must send paired press and release messages with `independentServiceFloorControl`, using the same floor and group.
+Releasing the button during closing cancels departure and reopens the available entrances. An explicit Door Open also cancels a pending held-floor departure. On a front-and-rear car, both groups must close before departure.
+
+A custom car panel must send paired press and release messages with `independentServiceFloorControl`, using the same floor and group.
 
 ## Use a separate Door Close control
 

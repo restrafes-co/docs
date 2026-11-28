@@ -25,13 +25,20 @@ Use the floor number in the fixture name. For floor `1`, name the fixture `F1` a
 
 ## Hall buttons
 
-Under the landing, use `.BUTTONS/F/U/BUTTON` for a front Up call. Use `D` for Down or `N` for a neutral call. For shared stations, use the [ERSA layout](/hera/integration/group-control-and-displays#ersa-group-control).
+Hall fixtures are grouped by entrance alias and direction under a landing's `.BUTTONS` panel.
+
+| Fixture path | Call |
+| --- | --- |
+| `.BUTTONS/F/U/BUTTON` | Front Up |
+| `.BUTTONS/F/D/BUTTON` | Front Down |
+| `.BUTTONS/F/N/BUTTON` | Front neutral |
+| `.BUTTONS/R/U/BUTTON` | Rear Up |
+
+For shared stations, use the [Array layout](/hera/integration/group-control-and-displays#array-group-control).
 
 ## Button lights
 
 Optional direct child parts whose names begin with `LED`, such as `LED` or `LED_Ring`, light together. If the fixture has no LED parts, Hera changes the appearance of `BUTTON`.
-
-The `BUTTONS` configuration has four categories:
 
 | Category | Fixtures |
 | --- | --- |
@@ -40,7 +47,7 @@ The `BUTTONS` configuration has four categories:
 | `DOOR_CONTROL` | Door Open, Close, and Hold. |
 | `ALARM` | Alarm button. |
 
-For example, edit the existing `BUTTONS.CAR` entries to change car-call lights:
+`BUTTONS.CAR` controls car-call lights:
 
 ```lua
 CAR = {

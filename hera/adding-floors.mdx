@@ -1,52 +1,55 @@
 ---
 title: "Floors and entrances"
-description: "Fit a new landing or add another entrance to a Hera car."
+description: "Floor model structure, landing doors, and hall call station naming."
 icon: "layers"
 ---
 
-## Add a floor
+## Floor model
 
-Duplicate a complete landing under `FLOORS` and give it an integer name. Move the landing assembly as a unit, then align its door assembly with the opening.
+Each landing is a model under `FLOORS`, named with a canonical integer such as `-1`, `0`, or `3`. Floor numbers and `LEVEL_MAIN` heights must increase together from bottom to top. Numbers may be skipped.
 
-Set the center Y of `LEVEL_MAIN` to the platform center Y at the stop. Preserve the offset of the door group's `LEVEL` reference.
+| Child | Type | Purpose |
+| --- | --- | --- |
+| `LEVEL_MAIN` | BasePart | Sets the stopping height. Its center Y aligns with the center Y of `CAR/.PLATFORM` when the car is level. |
+| `.DOORS` | Model | Contains the landing door groups for the entrances served at this floor. |
+| `.BUTTONS` | Model | Contains the hall call stations at this floor. |
 
-For example, to add floor `3` above floor `2` on a front-opening car with the default alias:
+A floor can omit `.DOORS` or `.BUTTONS` when it has no landing doors or hall buttons.
 
-| Fixture | Setup |
+## Landing doors
+
+Each child of `.DOORS` is a numeric door group. A group is available at a floor when the same group exists under `CAR/.DOORS`. Groups `0` and `-1` are reserved.
+
+| Child of `.DOORS/<group>` | Type | Purpose |
+| --- | --- | --- |
+| `LEVEL` | BasePart | Weld reference for the landing door assembly. |
+| `DOORS` | Model | Contains the door leaf models and their `SCALE` parts. |
+
+Align the landing doors with the opening and preserve the offset between `LEVEL_MAIN`, `LEVEL`, and the sill. See [Door leaves and travel distance](/hera/model-structure#door-leaves-and-travel-distance) for leaf names and travel.
+
+By default, group `1` is front and group `2` is rear. A floor with only group `2` is rear-only; a front call is rejected there. The matching rear car assembly uses `CAR/.DOORS/2`, and its sensors belong under `CAR/.DOORSENSORS/2`.
+
+## Call stations
+
+Each hall station is organized under `.BUTTONS` by entrance alias and call direction. The default aliases are `F` for group `1` and `R` for group `2`; configure them in `MISCELLANEOUS.DOOR_GROUP_ALIASES`.
+
+| Direction name | Call |
 | --- | --- |
-| Upper terminal hall button | Use `.BUTTONS/F/D/BUTTON` at floor `3`. |
-| Former terminal hall station | Convert it to an intermediate station if it now accepts both directions. |
-| Car button | Add `F3` to the car panel with a direct `BUTTON` child. |
+| `U` | Up |
+| `D` | Down |
+| `N` | Neutral |
 
-Set the [PI label](/hera/configuration/indicators#floor-labels) and [announcement](/hera/configuration/sound-and-voice#choose-announcements) if needed. Restart Play after adding the landing.
+Each direction fixture has a direct `BUTTON` BasePart. Optional direct parts whose names begin with `LED` provide lamp styling; if none are present, Hera uses `BUTTON` as the lamp.
 
-## Align a landing
-
-An error isolated to one landing usually points to `LEVEL_MAIN` or the offset between that reference and the sill. Use the center of `CAR/.PLATFORM` as the car datum and preserve the supplied sill offset. For errors that vary by direction or trip length, check the [movement profile](/hera/configuration/motion).
-
-## Add a rear entrance
-
-Set up the rear entrance as group `2`:
-
-| Item | Setup |
+| Path under a floor | Call |
 | --- | --- |
-| Car doors | Place the assembly under `CAR/.DOORS/2`, with its own `LEVEL` and `DOORS`. |
-| Sensors | Place them under `CAR/.DOORSENSORS/2`. |
-| Landing doors | Add `.DOORS/2` at each landing served by the rear. The car and landing group IDs must match. |
-| Alias | Set `MISCELLANEOUS.DOOR_GROUP_ALIASES.R = 2`. |
-| Car button | Use a name such as `R3` for a rear call to floor `3`. |
-| Hall button | Use a path such as `.BUTTONS/R/U/BUTTON` for a rear Up call. |
+| `.BUTTONS/F/U/BUTTON` | Front Up |
+| `.BUTTONS/F/D/BUTTON` | Front Down |
+| `.BUTTONS/R/U/BUTTON` | Rear Up |
+| `.BUTTONS/R/N/BUTTON` | Rear neutral |
 
-See [Buttons and lights](/hera/configuration/buttons) for fixture naming.
+For a shared station serving multiple cars, use the [Array layout](/hera/integration/group-control-and-displays#array-group-control). See [Buttons and lights](/hera/configuration/buttons) for car buttons and lamp settings.
 
-At a rear-only floor, a front call is rejected.
+## Floor labels and announcements
 
-For temporary restrictions, keep the landing geometry in place and apply a [floor lockout](/hera/extensions/floor-lockouts).
-
-## Remove a floor
-
-Remove the landing and its car panel fixtures. Check the primary floor, parking, recall, PI labels, voice cues, ERSA stations and extensions for references to the removed floor. Restart Play.
-
-## Move the complete elevator
-
-Move the car, landings and counterweight together. Keep the sills aligned.
+Floor model names and call destinations use numeric floor IDs. Configure a separate [floor label](/hera/configuration/indicators#floor-labels) for displays and an [announcement](/hera/configuration/sound-and-voice#choose-announcements) for voice. Use a [floor lockout](/hera/extensions/floor-lockouts) for temporary restrictions.
