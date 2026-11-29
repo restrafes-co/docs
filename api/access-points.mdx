@@ -15,7 +15,7 @@ playground: "interactive"
 - Names are trimmed and must be unique within the location, using a case-insensitive comparison.
 - An armed schedule must belong to the same organization. It must apply to all organization locations or to the access point’s location.
 
-The configured `unlockTime` may be any non-negative number. When remote unlock uses that value, XCS constrains the applied duration to 2–60 seconds. A duration supplied directly to a remote-unlock request takes precedence.
+The configured `unlockTime` may be any non-negative number. When remote unlock uses that value, XCS constrains the applied duration to at least 2 and at most 60 seconds. A duration supplied directly to a remote-unlock request takes precedence.
 
 ## Duplicate names
 

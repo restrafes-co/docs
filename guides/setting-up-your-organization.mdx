@@ -1,78 +1,82 @@
 ---
 title: "Setting Up Your Organization"
-description: "How to create an organization, configure settings, and invite members on XCS."
+description: "How to create an organization, configure settings, and invite people on XCS."
 icon: "building"
 ---
 
-This guide covers creating your first organization, understanding member roles, and inviting other people to join.
+Create an organization to manage its locations, access points, and identities.
 
-## What Is an Organization?
+## What is an organization?
 
-An organization is the top-level entity in XCS. It represents a group, studio, or company that owns locations and manages access points. Every member of XCS belongs to at least one organization, and every location belongs to exactly one organization.
+An organization is the top-level entity in XCS. It represents a group, studio, or company that owns locations and manages access points. Every location belongs to exactly one organization.
 
-Think of an organization as your team or studio on XCS. Locations (such as game servers, offices, or zones) live inside it, and each location has its own set of access points.
+Each location, such as a game server, office, or zone, has its own set of access points.
 
-## Create Your First Organization
+## Create your first organization
 
 <Steps>
   <Step title="Navigate to the Organizations page">
-    After logging in, you will see the Organizations option in the sidebar or
-    dashboard. If you do not have an organization yet, you will be prompted to
-    create one.
+    After logging in, open Organizations from the sidebar or dashboard. If you do not have an organization yet, XCS prompts you to create one.
   </Step>
   <Step title="Click 'Create Organization'">
-    Look for the "Create Organization" button on the Organizations page.
+    Select "Create Organization" on the Organizations page.
   </Step>
   <Step title="Enter organization details">
-    Fill in the following:
-
-    - **Name** -- A descriptive name for your
-    organization (e.g., "Restrafes & Co.")
-
-    - **Description** -- An optional note
-    about the organization's purpose
-
+    Enter a descriptive name, such as "Restrafes & Co.", and optionally add a description of the organization's purpose.
   </Step>
   <Step title="Save">
     Click "Create Organization." You are now the owner of this organization.
   </Step>
 </Steps>
 
-## Understanding Roles
+## Understanding roles
 
-Every member of an organization has a role that controls what they can do:
+Roles contain permissions for managing an organization's resources. A new organization has a default Member role with no permissions. You can create roles with additional permissions under **Roles**.
 
-| Role       | Permissions                                                                                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Owner**  | Full control. Can delete the organization, manage all settings, invite and remove members, create and delete locations, configure access points. Only one owner per organization (transfer requires contacting support). |
-| **Admin**  | Can invite members, manage locations and access points, view settings. Cannot delete the organization or remove the owner.                                                                                               |
-| **Member** | Can view locations and access points. Cannot modify settings, manage members, or create locations.                                                                                                                       |
+The organization owner can manage all settings and delete the organization. An organization has one owner; transferring ownership requires contacting support.
 
-You can change a member's role from the organization management page.
+To change an identity's roles or access groups, open **Identities**, select **Configure** on its row, and save your changes. Some settings for a user identity are unavailable until it has been invited.
 
-## Invite Members to Your Organization
+## Enroll an identity
 
 <Steps>
-  <Step title="Go to your organization page">
-    Open your organization from the Organizations list.
+  <Step title="Open Identities">
+    Select your organization, then open <strong>Identities</strong> under <strong>Access</strong>.
   </Step>
-  <Step title="Find the Members section">
-    Scroll to the members section of the organization page. You will see a list
-    of current members and an "Invite Member" button.
+  <Step title="Choose an identity type">
+    Select <strong>Enroll Identity</strong>. Choose an XCS platform user, Roblox user or group, card number, or password/PIN.
   </Step>
-  <Step title="Generate an invite code">
-    Click "Invite Member." XCS generates an invite code linked to your
-    organization. You can optionally set an expiration date for the invite code.
+  <Step title="Enter the details">
+    Provide the details for the identity type and configure its access. For an XCS user, select <strong>XCS Platform User</strong>, then search for and select the user. To invite an XCS or Roblox user, select <strong>Invite User to Organization</strong>.
   </Step>
-  <Step title="Share the invite code">
-    Send the invite code to the person you want to invite.
+  <Step title="Enroll the identity">
+    Select <strong>Enroll User</strong> or <strong>Enroll Identity</strong>. XCS assigns the active default roles and access groups; you can adjust them afterward.
+  </Step>
+</Steps>
+
+<span id="invite-members-to-your-organization" />
+
+## Invite people to your organization
+
+To invite an XCS user, select **Invite User to Organization** when you [enroll their identity](#enroll-an-identity), or create an invitation link.
+
+### Create an invitation link
+
+<Steps>
+  <Step title="Open invitation links">
+    Open <strong>Identities</strong> in your organization, then select <strong>Invitation Links</strong> or <strong>Manage invitation links</strong>.
+  </Step>
+  <Step title="Create a link">
+    Select <strong>Create Link</strong>, choose the number of invitations and their expiration date, and optionally select roles and access groups. Select <strong>Create</strong>.
+  </Step>
+  <Step title="Share the link">
+    Copy the invitation link and send it to the person you want to invite.
   </Step>
 </Steps>
 
 <Callout type="tip">
-  If the person already has an XCS account, they can join your organization by
-  going to their dashboard and using the "Join Organization" option with the
-  invite code. They do not need to create a new account.
+  Someone with an XCS account can open the link or enter the link or code using
+  "Join Organization" in the dashboard. They do not need to create a new account.
 </Callout>
 
 ## Troubleshooting
@@ -86,11 +90,10 @@ You can change a member's role from the organization management page.
       <strong>xcs@restrafes.co</strong> for assistance.
     </p>
   </Accordion>
-  <Accordion title="Invite code expired">
+  <Accordion title="Invitation link expired">
     <p>
-      Invite codes can have expiration dates set by the creator. Generate a new
-      invite code from the organization's member management page and share the
-      new code.
+      Open <strong>Identities</strong>, select <strong>Invitation Links</strong>,
+      and create and share a new link.
     </p>
   </Accordion>
   <Accordion title="Need to transfer ownership">
@@ -108,6 +111,4 @@ You can change a member's role from the organization management page.
   </Accordion>
 </AccordionGroup>
 
----
-
-Next up: [Linking Your Accounts](/guides/linking-your-accounts).
+Continue to [Linking Your Accounts](/guides/linking-your-accounts).

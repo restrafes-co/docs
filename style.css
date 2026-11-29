@@ -9,6 +9,6 @@ html.dark #navbar img[src*="/logo/restrafes-wordmark.png"] {
 }
 
 html.dark img[src$="/logo/xcs-symbol.svg"],
-html.dark .xcs-home-card [data-component-part="card-icon"] {
+html.dark .xcs-home-card :is(img[data-component-part="card-icon"], [data-component-part="card-icon"] img) {
   filter: invert(1);
 }

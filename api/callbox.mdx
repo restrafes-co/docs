@@ -108,7 +108,7 @@ print("Call is ringing:", sessionId)
 </ParamField>
 
 <ParamField body="dialNumber" type="string | number" required>
-  A dial code configured for this location. XCS accepts 1–12 digits after removing spaces,
+  A dial code configured for this location. XCS accepts 1 to 12 digits after removing spaces,
   parentheses, and hyphens.
 </ParamField>
 
@@ -363,7 +363,7 @@ Call `startCall` with a live `Player`, a configured dial code, and a callback th
 
 | `statusCode` | Meaning                                                 | What to check                                                                                  |
 | ------------ | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `400`        | Invalid dial number or player user ID.                  | Pass a live `Player` and a 1–12 digit route.                                                   |
+| `400`        | Invalid dial number or player user ID.                  | Pass a live `Player` and a route of 1 to 12 digits.                                           |
 | `401`        | The integration is not authorized for the access point. | Check the organization API key, location, feature access, and Messaging configuration.         |
 | `404`        | The dial route or call session is unavailable.          | Confirm the route is enabled and eligible, and reuse the original access point and session ID. |
 | `409`        | The call cannot currently accept speech.                | Wait for `IN_PROGRESS`, keep text within 500 characters, and stop after the call ends.         |

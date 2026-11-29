@@ -19,7 +19,7 @@ The endpoint publishes an unlock command to the access point’s Roblox location
 | --- | --- |
 | `unlockTime` from 2 through 60 | The supplied value |
 | `unlockTime` outside that range | Returns `400` |
-| Omitted with a configured access-point duration | The configured value, constrained to 2–60 seconds |
+| Omitted with a configured access-point duration | The configured value, constrained to at least 2 and at most 60 seconds |
 | Omitted without a configured duration | 8 seconds |
 
 ## Game-server message

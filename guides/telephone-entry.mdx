@@ -31,7 +31,7 @@ Before a dial code can be created:
 
 - Telephone Entry must be enabled for the organization.
 - The location must have a Roblox universe and Open Cloud API key configured under **Settings → Messaging**.
-- The recipient must be a **present** member of the organization.
+- The recipient must be an XCS user with a **present** identity in the organization.
 - The recipient must have a verified email address.
 - The recipient must have a verified phone number.
 - The recipient must enable **Allow phone calls** in their privacy settings.
@@ -44,9 +44,7 @@ Before a dial code can be created:
 
 ## Recipient setup
 
-Recipients add and verify their own phone number. An administrator cannot enter a number on another user's behalf.
-
-The recipient's XCS email address must also be verified before they can be assigned to a dial code.
+Recipients add and verify their own phone number; an administrator cannot enter a number on another user's behalf. The recipient's XCS email address must also be verified before they can be assigned to a dial code.
 
 <Steps>
   <Step title="Add your phone number">
@@ -92,7 +90,7 @@ The Telephone Entry table remains visible when Messaging is not configured. Sele
     <code>101</code>.
   </Step>
   <Step title="Choose a recipient">
-    Search by display name or username. The selector only includes eligible organization members.
+    Search by display name or username. The selector only includes eligible XCS users in the organization.
   </Step>
   <Step title="Save">
     Select <strong>Add route</strong>. The route appears in the table immediately.
@@ -117,7 +115,7 @@ Select the phone action beside an enabled route, then choose **Place test call**
 On the receiving phone, press **1** to test a grant response or **2** to test a denial response. A test call does not unlock an access point.
 
 <Callout type="warning">
-  Test calls and visitor calls may create charges with your telephone.
+  Test calls and visitor calls may incur telephone charges.
 </Callout>
 
 ### Remove a route
@@ -153,7 +151,7 @@ If the recipient's email becomes unverified, XCS also switches the route off and
   <Accordion title="A recipient is missing from the selector">
     <p>Confirm that the user:</p>
     <ul>
-      <li>Is a present member of the organization</li>
+      <li>Has a present identity in the organization</li>
       <li>Has a verified email address</li>
       <li>Has a verified phone number</li>
       <li>Enabled Allow phone calls</li>
@@ -182,6 +180,4 @@ If the recipient's email becomes unverified, XCS also switches the route off and
   </Accordion>
 </AccordionGroup>
 
----
-
-Next up: use the [Callbox API](/api/callbox) to connect your Roblox callbox model, or see [Remote Unlock Setup](/guides/remote-unlock-setup) for the shared Roblox MessagingService configuration.
+Use the [Callbox API](/api/callbox) to connect your Roblox callbox model, or see [Remote Unlock Setup](/guides/remote-unlock-setup) for the shared Roblox MessagingService configuration.
