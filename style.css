@@ -8,6 +8,7 @@ html.dark #navbar img[src*="/logo/restrafes-wordmark.png"] {
   filter: none;
 }
 
-html.dark img[src$="/logo/xcs-symbol.svg"] {
+html.dark img[src$="/logo/xcs-symbol.svg"],
+html.dark .xcs-home-card [data-component-part="card-icon"] {
   filter: invert(1);
 }
