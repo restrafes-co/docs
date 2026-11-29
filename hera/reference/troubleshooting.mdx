@@ -42,7 +42,7 @@ Read `getStates` and inspect `queue`, `operating`, `service`, `stop`, `outOfServ
 
 ## The car stops too high or too low
 
-For one landing, compare the center Y of `LEVEL_MAIN` to the intended center Y of `CAR/.PLATFORM` and check the sill offset. For an error that varies by direction or trip length, disable pre-opening during diagnosis, reduce `MOTOR_SPEED` temporarily, then verify directional deceleration and `LEVELING_SPEED` on the shortest and longest runs. [Motion profile](/hera/configuration/motion)
+For one landing, compare the center Y of `LEVEL_MAIN` to the intended center Y of `CAR/.PLATFORM` and check the sill offset. For an error that varies by direction or trip length, disable pre-opening during diagnosis, reduce `motor_speed` temporarily, then verify directional deceleration and `leveling_speed` on the shortest and longest runs. [Motion profile](/hera/configuration/motion)
 
 ## Doors move the wrong way or too far
 
@@ -58,7 +58,7 @@ Check the service mode, Door Hold latch, sensor and dwell for the affected group
 
 ## Sensors do not reopen the doors
 
-Test an avatar during normal closing before nudging. Check `DOORS.SENSOR_ENABLED`, touch detection and the position of each sensor under `CAR/.DOORSENSORS/<group>`. The standard sensor targets player characters. [Reopening and nudging](/hera/operation/door-operation#sensor-reopening)
+Test an avatar during normal closing before nudging. Check `doors.sensor_enabled`, touch detection and the position of each sensor under `CAR/.DOORSENSORS/<group>`. The standard sensor targets player characters. [Reopening and nudging](/hera/operation/door-operation#sensor-reopening)
 
 ## Buttons do not register or light
 
@@ -86,7 +86,7 @@ Hold the car's destination button through closure of all entrances. A custom pan
 
 ## Floor labels or arrows are wrong
 
-Read the display text from `message.data.label.label` when present. Use numeric keys under `API.FLOOR_LABELS.FLOORS` and numeric door-group keys for prefixes and suffixes. Seed the initial state on connection. Use move direction for a travel arrow, queue direction for serving direction, and `indicator` or `indicatorCar` for lantern commands. [Position indicator and lantern integration](/hera/integration/group-control-and-displays#floor-displays)
+Read the display text from `message.data.label.label` when present. Use numeric keys under `api.floor_labels.floors` and numeric door-group keys for prefixes and suffixes. Seed the initial state on connection. Use move direction for a travel arrow, queue direction for serving direction, and `indicator` or `indicatorCar` for lantern commands. [Position indicator and lantern integration](/hera/integration/group-control-and-displays#floor-displays)
 
 ## Sound or voice does not play
 

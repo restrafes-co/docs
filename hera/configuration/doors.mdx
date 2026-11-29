@@ -8,7 +8,7 @@ The leaf's [`SCALE` and suffix](/hera/model-structure#door-leaves-and-travel-dis
 
 ## Choose the movement method
 
-| `DOORS.METHOD` | Movement method |
+| `doors.method` | Movement method |
 | --- | --- |
 | `1` | Interpolation. |
 | `2` | Built-in easing curve. |
@@ -16,12 +16,12 @@ The leaf's [`SCALE` and suffix](/hera/model-structure#door-leaves-and-travel-dis
 
 ## Car and landing timing
 
-| Part of the cycle | Settings within `DOORS` |
+| Part of the cycle | Settings within `doors` |
 | --- | --- |
-| Open | `CAR_OPEN_SPEED`, `FLOOR_OPEN_SPEED` |
-| Close | `CAR_CLOSE_SPEED`, `FLOOR_CLOSE_SPEED` |
-| Close during nudging | `CAR_CLOSE_NUDGE_SPEED`, `FLOOR_CLOSE_NUDGE_SPEED` |
-| Stagger a car or landing motor start | `CAR_OPEN_DELAY`, `FLOOR_OPEN_DELAY`, `CAR_CLOSE_DELAY`, `FLOOR_CLOSE_DELAY` |
+| Open | `car_open_speed`, `floor_open_speed` |
+| Close | `car_close_speed`, `floor_close_speed` |
+| Close during nudging | `car_close_nudge_speed`, `floor_close_nudge_speed` |
+| Stagger a car or landing motor start | `car_open_delay`, `floor_open_delay`, `car_close_delay`, `floor_close_delay` |
 
 <Note>
   For methods 2 and 3, smaller speed values give faster panel travel.
@@ -29,30 +29,30 @@ The leaf's [`SCALE` and suffix](/hera/model-structure#door-leaves-and-travel-dis
 
 ## Time with the doors open
 
-| Setting in `DOORS` | Effect |
+| Setting in `doors` | Effect |
 | --- | --- |
-| `TIMER_LENGTH` | Normal dwell in seconds. |
-| `REOPEN_TIMER_LENGTH` | Dwell after a reopen; defaults to `TIMER_LENGTH`. |
-| `ACCESSIBILITY_TIMER_LENGTH` | Extended dwell target for a scripted call with `accessibility = true`. |
-| `ACCESSIBILITY_NUDGE_TIMER_LENGTH` | Extended nudge timeout target for the same call. |
+| `timer_length` | Normal dwell in seconds. |
+| `reopen_timer_length` | Dwell after a reopen; defaults to `timer_length`. |
+| `accessibility_timer_length` | Extended dwell target for a scripted call with `accessibility = true`. |
+| `accessibility_nudge_timer_length` | Extended nudge timeout target for the same call. |
 
 Set the accessibility values at or above their normal counterparts. Hera applies the difference as an extension to the active timer.
 
 ## Opening and reversal delays
 
-| Setting in `DOORS` | Effect |
+| Setting in `doors` | Effect |
 | --- | --- |
-| `OPEN_DELAY` | Delays normal arrival opening. |
-| `REOPEN_DELAY` | Delays reversal from closing to opening. |
-| `RECLOSE_DELAY` | Delays reversal from opening to closing. |
+| `open_delay` | Delays normal arrival opening. |
+| `reopen_delay` | Delays reversal from closing to opening. |
+| `reclose_delay` | Delays reversal from opening to closing. |
 
-`MOVE.PREDOORS_IGNORE_DOOR_OPEN_DELAY` determines whether pre-opening bypasses `OPEN_DELAY`.
+`move.predoors_ignore_door_open_delay` determines whether pre-opening bypasses `open_delay`.
 
 ## Obstruction sensors
 
-`SENSOR_ENABLED` enables obstruction detection.
+`sensor_enabled` enables obstruction detection.
 
-| `DOORS.TIMER_HOLD_MODE` | On obstruction |
+| `doors.timer_hold_mode` | On obstruction |
 | --- | --- |
 | `1` | Pauses the timer. |
 | `2` | Resets the timer. |
@@ -61,34 +61,34 @@ Set the accessibility values at or above their normal counterparts. Hera applies
 
 ## Nudging
 
-`NUDGE_TIMER_LENGTH` sets the nudge threshold. `NUDGE_CLOSE_DELAY` is the delay between that threshold and the close command. The warning sounds if `SOUNDS.NUDGE.ENABLED` is set.
+`nudge_timer_length` sets the nudge threshold. `nudge_close_delay` is the delay between that threshold and the close command. The warning sounds if `sounds.nudge.enabled` is set.
 
 ## Custom opening and closing curves
 
-Set `DOORS.METHOD = 3`, then edit `DOORS.CUBIC_BEZIER`:
+Set `doors.method = 3`, then edit `doors.cubic_bezier`:
 
 ```lua
-CUBIC_BEZIER = {
-    OPEN = { PLOTTING_POINTS = {0.65, 0, 0.35, 1} },
-    CLOSE = { PLOTTING_POINTS = {0.65, 0, 0.35, 1} },
-    REOPEN_CURVE_CORRECTION = true,
-    INTERLOCK = {
-        OPEN = { ENABLED = false, OFFSET = 0.05, DURATION = 0.12 },
-        CLOSE = { ENABLED = false, OFFSET = 0.05, DURATION = 0.12 },
+cubic_bezier = {
+    open = { plotting_points = {0.65, 0, 0.35, 1} },
+    close = { plotting_points = {0.65, 0, 0.35, 1} },
+    reopen_curve_correction = true,
+    interlock = {
+        open = { enabled = false, offset = 0.05, duration = 0.12 },
+        close = { enabled = false, offset = 0.05, duration = 0.12 },
     },
-    MOTOR_PITCH_SCALE_WITH_SPEED = false,
-    MOTOR_PITCH_REFERENCE_SPEED = 0.8,
+    motor_pitch_scale_with_speed = false,
+    motor_pitch_reference_speed = 0.8,
 },
 ```
 
 Each profile takes `{x1, y1, x2, y2}`, with each value in `[0, 1]`.
 
-`REOPEN_CURVE_CORRECTION` adjusts the opening curve when reversing from a partly closed position.
+`reopen_curve_correction` adjusts the opening curve when reversing from a partly closed position.
 
-The optional interlock stage adds short travel at the start of opening or end of closing. `OFFSET` sets the travel and `DURATION` is in seconds. Configure its audio in `SOUNDS.DOOR_INTERLOCK.OPEN` and `.CLOSE`.
+The optional interlock stage adds short travel at the start of opening or end of closing. `offset` sets the travel and `duration` is in seconds. Configure its audio in `sounds.door_interlock.open` and `.close`.
 
-`MOTOR_PITCH_SCALE_WITH_SPEED` changes method 3 motor audio with the selected cycle speed. `MOTOR_PITCH_REFERENCE_SPEED` is its reference value; it does not change panel travel.
+`motor_pitch_scale_with_speed` changes method 3 motor audio with the selected cycle speed. `motor_pitch_reference_speed` is its reference value; it does not change panel travel.
 
 ## Sensor lights
 
-`SENSOR_SIGNALIZATION` styles the entrance lights, including their state styles and transition times. The detection switch is `SENSOR_ENABLED`. [Door settings reference](/hera/reference/configuration#sensor-lights)
+`sensor_signalization` styles the entrance lights, including their state styles and transition times. The detection switch is `sensor_enabled`. [Door settings reference](/hera/reference/configuration#sensor-lights)

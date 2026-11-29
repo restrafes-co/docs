@@ -33,7 +33,7 @@ A `getStates` request returns:
 | `trueFloor` | The controller's tracked floor. Can change during movement. |
 | `currentMoveDirection` | `1` up, `-1` down, `0` stopped. |
 | `currentQueueDirection` | Serving direction: `1` up, `-1` down, `0` neutral. |
-| `currentSpeed` | Signed speed in controller units. |
+| `currentSpeed` | Signed displacement per nominal 60 Hz tick. Multiply by 60 for studs/s. |
 | `operating` | The car is carrying out a movement operation. |
 | `service` | Normal or special-service name; see below. |
 | `queue` | Registered calls, including floor, direction, door group, source, and accessibility where present. |

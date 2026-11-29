@@ -8,7 +8,7 @@ Use a fixture model with a direct `BUTTON` BasePart. Hera derives the input from
 
 ## Map front and rear entrances
 
-The default `MISCELLANEOUS.DOOR_GROUP_ALIASES` maps `F = 1` and `R = 2`. Match the alias to your car and landing group IDs. [Model structure](/hera/model-structure)
+The default `miscellaneous.door_group_aliases` maps `F = 1` and `R = 2`. Match the alias to your car and landing group IDs. [Model structure](/hera/model-structure)
 
 ## Car buttons
 
@@ -33,36 +33,36 @@ Optional direct child parts whose names begin with `LED`, such as `LED` or `LED_
 
 | Category | Fixtures |
 | --- | --- |
-| `CAR` | Car floor buttons. |
-| `HALL` | Landing call buttons. |
-| `DOOR_CONTROL` | Door Open, Close, and Hold. |
-| `ALARM` | Alarm button. |
+| `car` | Car floor buttons. |
+| `hall` | Landing call buttons. |
+| `door_control` | Door Open, Close, and Hold. |
+| `alarm` | Alarm button. |
 
-`BUTTONS.CAR` controls car-call lights:
+`buttons.car` controls car-call lights:
 
 ```lua
-CAR = {
-    LIT_ON_CLICK_DURATION = 0.75,
-    TRANSITION_DURATION = 0.1,
-    UNLIT = {
-        COLOR = Color3.fromRGB(236, 240, 255),
-        MATERIAL = Enum.Material.SmoothPlastic,
+car = {
+    lit_on_click_duration = 0.75,
+    transition_duration = 0.1,
+    unlit = {
+        color = Color3.fromRGB(236, 240, 255),
+        material = Enum.Material.SmoothPlastic,
     },
-    LIT = {
-        COLOR = Color3.fromRGB(236, 240, 255),
-        MATERIAL = Enum.Material.Neon,
+    lit = {
+        color = Color3.fromRGB(236, 240, 255),
+        material = Enum.Material.Neon,
     },
 },
 ```
 
-`TRANSITION_DURATION` sets the color transition in seconds and defaults to `0.1`. Use `LIT_ON_CLICK_DURATION` for momentary feedback. Registered calls keep their lamp lit until service or cancellation.
+`transition_duration` sets the color transition in seconds and defaults to `0.1`. Use `lit_on_click_duration` for momentary feedback. Registered calls keep their lamp lit until service or cancellation.
 
 <Note>
-  The car's ordinary floor-button release timer reads `BUTTONS.HALL.LIT_ON_CLICK_DURATION`.
+  The car's ordinary floor-button release timer reads `buttons.hall.lit_on_click_duration`.
 </Note>
 
-A `TEXTURE` value in `LIT` or `UNLIT` changes a `Decal` or `Texture` named `.BUTTON` or `.TEXTURE` directly inside the illuminated part.
+A `texture` value in `lit` or `unlit` changes a `Decal` or `Texture` named `.BUTTON` or `.TEXTURE` directly inside the illuminated part.
 
-`LIT_ON_DOOR_MOVE` keeps Door Open and Door Close lamps lit during the corresponding strokes. [Lamp settings](/hera/reference/configuration#button-lights)
+`lit_on_door_move` keeps Door Open and Door Close lamps lit during the corresponding strokes. [Lamp settings](/hera/reference/configuration#button-lights)
 
 A flash indicates input feedback and can accompany a rejection. For a failure isolated to one entrance, check its alias, door group and any [lockout](/hera/extensions/floor-lockouts).

@@ -4,7 +4,7 @@ description: "Configure independent service and use constant-pressure car contro
 icon: "user-round-cog"
 ---
 
-Set `INDEPENDENT_SERVICE.ENABLED = true` and choose the preferred `DOOR_GROUP`. With the car stationary and fire service off, enable independent service from the key switch or a [server-side panel](/hera/reference/service-api#independent-service-requests). The queue clears, the entrance opens and `states.service` becomes `"independent"`.
+Set `independent_service.door_group` to choose the preferred entrance. With the car stationary and fire service off, enable independent service from the key switch or a [server-side panel](/hera/reference/service-api#independent-service-requests). The queue clears, the entrance opens and `states.service` becomes `"independent"`.
 
 ## Depart with a held destination
 

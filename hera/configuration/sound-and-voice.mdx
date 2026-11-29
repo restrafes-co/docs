@@ -4,77 +4,77 @@ description: "Set sound assets and cues for motors, fixtures, arrival chimes and
 icon: "volume-2"
 ---
 
-Configure Hera's built-in sounds and voice announcements in `SOUNDS` and `VOICE`. If an accessory plays the arrival chime, disable the built-in chime to avoid duplicate audio.
+Configure Hera's built-in sounds and voice announcements in `sounds` and `voice`. If an accessory plays the arrival chime, disable the built-in chime to avoid duplicate audio.
 
 ## Sound properties
 
 | Property | Purpose |
 | --- | --- |
-| `ENABLED` | Enables an optional sound. Some entries use category switches instead. |
-| `SOUND` | Roblox audio asset ID. Use audio that the experience is permitted to play. |
-| `VOLUME` | Playback volume. |
-| `PITCH` | Playback speed and pitch where used by that sound. |
-| `LOOP` | Repeats a sound until stopped, such as the alarm or nudge warning. |
-| `EMITTER_SIZE` | Size of the nearby sound-emission area. |
-| `MAX_DISTANCE` | Maximum audible range. |
-| `EFFECTS` | Sound-effect settings supplied with the model. |
+| `enabled` | Enables an optional sound. Some entries use category switches instead. |
+| `sound` | Roblox audio asset ID. Use audio that the experience is permitted to play. |
+| `volume` | Playback volume. |
+| `pitch` | Playback speed and pitch where used by that sound. |
+| `loop` | Repeats a sound until stopped, such as the alarm or nudge warning. |
+| `emitter_size` | Size of the nearby sound-emission area. |
+| `max_distance` | Maximum audible range. |
+| `effects` | Sound-effect settings supplied with the model. |
 
 If an asset does not play, check its permissions before increasing volume or replacing controller scripts.
 
 ## Choose the sound entry
 
-| Under `SOUNDS` | Plays for |
+| Under `sounds` | Plays for |
 | --- | --- |
-| `CHIME` | Car and landing arrival signals. |
-| `ON_BUTTON_PRESS` | Hall, car-call, door-control, and alarm button presses. |
-| `ON_CARCALL_REJECTED`, `ON_HALLCALL_REJECTED` | Rejected locked calls. |
-| `ON_FLOOR_CHANGE` | Floor passing or indication changes. |
-| `ON_DOOR_OPEN`, `ON_DOOR_CLOSE` | Door opening and closing. |
-| `ON_DOOR_OBSTRUCTION` | An obstructed entrance. |
-| `ALARM` | The held alarm button. |
-| `NUDGE` | The nudge warning. Also used for the recall warning sound. |
-| `CAR_MOTOR`, `COUNTERWEIGHT_MOTOR` | Car and optional counterweight motor audio. |
-| `DOOR_MOTOR` | Door motor audio. |
-| `DOOR_INTERLOCK.OPEN`, `DOOR_INTERLOCK.CLOSE` | Optional interlock sound at each end of a door cycle. |
+| `chime` | Car and landing arrival signals. |
+| `on_button_press` | Hall, car-call, door-control, and alarm button presses. |
+| `on_carcall_rejected`, `on_hallcall_rejected` | Rejected locked calls. |
+| `on_floor_change` | Floor passing or indication changes. |
+| `on_door_open`, `on_door_close` | Door opening and closing. |
+| `on_door_obstruction` | An obstructed entrance. |
+| `alarm` | The held alarm button. |
+| `nudge` | The nudge warning. Also used for the recall warning sound. |
+| `car_motor`, `counterweight_motor` | Car and optional counterweight motor audio. |
+| `door_motor` | Door motor audio. |
+| `door_interlock.open`, `door_interlock.close` | Optional interlock sound at each end of a door cycle. |
 
-`ON_BUTTON_PRESS` has separate `HALL`, `CARCALL`, `DOOR_CONTROL`, and `ALARM` switches. Enable the category you want in addition to choosing its sound.
+`on_button_press` has separate `hall`, `carcall`, `door_control`, and `alarm` switches. Enable the category you want in addition to choosing its sound.
 
-`CAR_MOTOR` and `COUNTERWEIGHT_MOTOR` use `DIVIDER` to scale pitch; `DOOR_MOTOR` uses `PEAK_PITCH`. Keep dividers positive.
+`car_motor` and `counterweight_motor` use `divider` to scale pitch; `door_motor` uses `peak_pitch`. Keep dividers positive.
 
 ## Arrival chimes
 
-Configure `SOUNDS.CHIME.DATA_CAR` and `DATA_FLOOR` with `UP` and `DOWN` clips. `SOUNDS.CHIME.INTERNAL_ENABLED` controls built-in playback. Set built-in chime timing in `SOUNDS.CHIME` and accessory event timing in `API.CHIME`. [Timing table](/hera/configuration/indicators#when-lanterns-turn-on)
+Configure `sounds.chime.data_car` and `data_floor` with `up` and `down` clips. `sounds.chime.internal_enabled` controls built-in playback. Set built-in chime timing in `sounds.chime` and accessory event timing in `api.chime`. [Timing table](/hera/configuration/indicators#when-lanterns-turn-on)
 
 ### Use part of an audio asset
 
-For a clip within a longer recording, set its `START` and `END` in seconds. Set `REPEATS = 0` for one play. Check that the experience has access to the audio asset and that the end lies after the start.
+For a clip within a longer recording, set its `start` and `end` in seconds. Write `["end"]` when setting the end in a Luau table, because `end` is a reserved word. Set `repeats = 0` for one play. Check that the experience has access to the audio asset and that the end lies after the start.
 
 ## Enable voice with a preset
 
 ```lua
-ENABLED = true,
-PRESET = "sample",
-VOLUME = 0.15,
-PITCH = 1,
+enabled = true,
+preset = "sample",
+volume = 0.15,
+pitch = 1,
 ```
 
-The `sample` preset supplies vocabulary audio and timestamps. Choose announcements under `VOICE.DATA.CUES`.
+The `sample` preset supplies vocabulary audio and timestamps. Choose announcements under `voice.data.cues`.
 
 ## Choose announcements
 
-Edit `VOICE.DATA.CUES`:
+Edit `voice.data.cues`:
 
 ```lua
-CUES = {
-    EVENTS = {
-        DOORS_OPENING = { ENABLED = true, CUSTOM_CUE = "DOORS-OPENING" },
-        DOORS_CLOSING = { ENABLED = true, CUSTOM_CUE = "DOORS-CLOSING" },
-        QUEUE_UP = { ENABLED = true, CUSTOM_CUE = "{wait-1} GOING-UP" },
-        QUEUE_DOWN = { ENABLED = true, CUSTOM_CUE = "{wait-1} GOING-DOWN" },
+cues = {
+    events = {
+        doors_opening = { enabled = true, custom_cue = "DOORS-OPENING" },
+        doors_closing = { enabled = true, custom_cue = "DOORS-CLOSING" },
+        queue_up = { enabled = true, custom_cue = "{wait-1} GOING-UP" },
+        queue_down = { enabled = true, custom_cue = "{wait-1} GOING-DOWN" },
     },
-    FLOOR = {
-        [1] = { ENABLED = true, CUSTOM_CUE = "LOBBY" },
-        [2] = { ENABLED = true, CUSTOM_CUE = "2-ORDINAL" },
+    floor = {
+        [1] = { enabled = true, custom_cue = "LOBBY" },
+        [2] = { enabled = true, custom_cue = "2-ORDINAL" },
     },
 },
 ```
@@ -83,13 +83,13 @@ Cue tokens are separated by spaces. Their spelling must match the selected vocab
 
 | Event entries | When they play |
 | --- | --- |
-| `DOORS_OPENING`, `DOORS_CLOSING` | Door opening or closing. |
-| `DOOR_OBSTRUCTION` | A player obstructs a door while it is open or closing in normal service, before nudging. |
-| `QUEUE_UP`, `QUEUE_DOWN`, `QUEUE_NONE` | Doors finish opening; the cue matches the current serving direction. |
-| `MOVE_UP_START`, `MOVE_DOWN_START` | Upward or downward travel starts. |
-| `MOVE_UP_STOP`, `MOVE_DOWN_STOP` | The car begins slowing for its destination. |
+| `doors_opening`, `doors_closing` | Door opening or closing. |
+| `door_obstruction` | A player obstructs a door while it is open or closing in normal service, before nudging. |
+| `queue_up`, `queue_down`, `queue_none` | Doors finish opening; the cue matches the current serving direction. |
+| `move_up_start`, `move_down_start` | Upward or downward travel starts. |
+| `move_up_stop`, `move_down_stop` | The car begins slowing for its destination. |
 
-An event entry must be enabled to play. The separate `SOUNDS.ON_DOOR_OBSTRUCTION` setting controls the obstruction sound.
+An event entry must be enabled to play. The separate `sounds.on_door_obstruction` setting controls the obstruction sound.
 
 Floor announcements are separate from display labels. A button displaying `L` does not automatically make the voice say "Lobby." Floors without a usable custom cue fall back to the controller's numbered-floor phrase, which still requires matching vocabulary tokens.
 
@@ -97,7 +97,7 @@ Placeholders `{current-floor}`, `{move-direction}`, and `{queue-direction}` inse
 
 ## Sample voice tokens
 
-Use these case-sensitive tokens in `CUSTOM_CUE`.
+Use these case-sensitive tokens in `custom_cue`.
 
 | Token | Phrase |
 | --- | --- |
@@ -138,15 +138,15 @@ Combine tokens for other numbers. For example, `20-CARDINAL 1-ORDINAL FLOOR` ann
 
 ## Use your own recording
 
-1. Set `VOICE.PRESET = "user-defined"`.
-2. Set `VOICE.DATA.VOCABULARY` to your permitted audio asset ID.
-3. Add a timestamp entry for each token in `VOICE.DATA.VOCABULARY_TIMESTAMPS`.
+1. Set `voice.preset = "user-defined"`.
+2. Set `voice.data.vocabulary` to your permitted audio asset ID.
+3. Add a timestamp entry for each token in `voice.data.vocabulary_timestamps`.
 4. Reference those exact tokens in your event and floor cues.
 
-If the lobby clip spans 1.2 to 2.0 seconds, add this entry to `VOCABULARY_TIMESTAMPS`.
+If the lobby clip spans 1.2 to 2.0 seconds, add this entry to `vocabulary_timestamps`.
 
 ```lua
-LOBBY = { START = 1.2, END = 2.0 },
+LOBBY = { start = 1.2, ["end"] = 2.0 },
 ```
 
-A token can include `ID` to use a separate audio asset instead of the shared vocabulary recording. `END` must be greater than `START`.
+A token can include `id` to use a separate audio asset instead of the shared vocabulary recording. `end` must be greater than `start`.

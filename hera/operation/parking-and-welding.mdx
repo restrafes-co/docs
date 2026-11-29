@@ -6,15 +6,15 @@ icon: "square-parking"
 
 ## Idle parking
 
-Set `MISCELLANEOUS.PARKING.ENABLED = true`. `FLOOR` selects the parking landing and defaults to the startup floor. `REQUIRED_IDLE_TIME` is in seconds.
+Set `miscellaneous.parking.enabled = true`. `floor` selects the parking landing and defaults to the startup floor. `required_idle_time` is in seconds.
 
 Hera queues parking with source `"parking"`, direction `0` and door group `0`. The car returns with the doors closed. A whole-floor or parking-source lock can prevent the trip. [Lock scopes](/hera/extensions/floor-lockouts#narrow-the-rule)
 
 ## Passenger welding
 
-`MISCELLANEOUS.WELD.PLAYERS_ENABLED` attaches detected avatars during travel. The detection area follows the cabin's `.PLATFORM` footprint. Set `UNWELD_TIME` to select the release phase.
+`miscellaneous.weld.players_enabled` attaches detected avatars during travel. The detection area follows the cabin's `.PLATFORM` footprint. Set `unweld_time` to select the release phase.
 
-| `MISCELLANEOUS.WELD.UNWELD_TIME` | Release point |
+| `miscellaneous.weld.unweld_time` | Release point |
 | --- | --- |
 | `1` | Start of leveling |
 | `2` | Full stop (default) |
@@ -22,4 +22,4 @@ Hera queues parking with source `"parking"`, direction `0` and door group `0`. T
 
 ## Loose objects
 
-Hera forces `MISCELLANEOUS.WELD.OBJECTS_ENABLED` off during startup. Passenger welding has its own switch.
+Hera forces `miscellaneous.weld.objects_enabled` off during startup. Passenger welding has its own switch.

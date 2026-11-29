@@ -4,19 +4,27 @@ description: "Locate the Hera configuration for motion, entrances, fixtures and 
 icon: "settings-2"
 ---
 
+Settings use lowercase snake_case, including nested keys. Door-group aliases and voice vocabulary tokens keep their configured capitalization.
+
+<Note>
+  When upgrading to Hera 26.9.6, rename configuration keys from the earlier uppercase format. The earlier names are not supported. Retune acceleration and deceleration values for their new units, studs/s².
+
+  Move any custom sensor LED appearances and transition timings into `doors.sensor_signalization`. Earlier sensor LED fields are no longer supported.
+</Note>
+
 ## Choose a section
 
 | Section | What it changes | Guide |
 | --- | --- | --- |
-| `NAME`, `MAIN` | Elevator identity and primary floor | [Settings reference](/hera/reference/configuration#identity-and-main-floor) |
-| `MOVE` | Travel, leveling, pre-opening, counterweight | [Movement](/hera/configuration/motion) |
-| `DOORS` | Door profiles, dwell, sensors and nudging | [Doors](/hera/configuration/doors) |
-| `BUTTONS` | Button lights, colors, and materials | [Buttons](/hera/configuration/buttons) |
-| `SOUNDS`, `VOICE` | Effects, chimes, and announcements | [Sound and voice](/hera/configuration/sound-and-voice) |
-| `API` | Floor labels and timing for displays and chimes | [Indicators and labels](/hera/configuration/indicators) |
-| `QUEUE` | Delay before dispatch and direction after calls | [Calls and dispatch](/hera/operation/dispatch-and-calls) |
-| `FIRE_SERVICE` | Recall floors and fire-service entrance | [Fire service](/hera/operation/fire-service) |
-| `INDEPENDENT_SERVICE` | Independent-service availability and entrance | [Independent service](/hera/operation/independent-service) |
-| `MISCELLANEOUS` | Door aliases, parking, passenger welding | [Buttons](/hera/configuration/buttons), [parking and passengers](/hera/operation/parking-and-welding) |
+| `name`, `main` | Elevator identity and primary floor | [Settings reference](/hera/reference/configuration#identity-and-main-floor) |
+| `move` | Travel, leveling, pre-opening, counterweight | [Movement](/hera/configuration/motion) |
+| `doors` | Door profiles, dwell, sensors and nudging | [Doors](/hera/configuration/doors) |
+| `buttons` | Button lights, colors, and materials | [Buttons](/hera/configuration/buttons) |
+| `sounds`, `voice` | Effects, chimes, and announcements | [Sound and voice](/hera/configuration/sound-and-voice) |
+| `api` | Floor labels and timing for displays and chimes | [Indicators and labels](/hera/configuration/indicators) |
+| `queue` | Delay before dispatch and direction after calls | [Calls and dispatch](/hera/operation/dispatch-and-calls) |
+| `fire_service` | Recall floors and fire-service entrance | [Fire service](/hera/operation/fire-service) |
+| `independent_service` | Independent-service availability and entrance | [Independent service](/hera/operation/independent-service) |
+| `miscellaneous` | Door aliases, parking, passenger welding | [Buttons](/hera/configuration/buttons), [parking and passengers](/hera/operation/parking-and-welding) |
 
 Use an [extension](/hera/extensions/getting-started) for runtime behavior such as maintenance lockouts or reacting to door state.

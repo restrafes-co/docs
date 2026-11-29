@@ -1,6 +1,6 @@
 ---
 title: "Motion"
-description: "Set the motion profile, leveling and pre-opening in MOVE."
+description: "Set the motion profile, leveling and pre-opening."
 icon: "move-vertical"
 ---
 
@@ -8,54 +8,56 @@ icon: "move-vertical"
 
 | Setting | Effect |
 | --- | --- |
-| `MOVE.MOTOR_SPEED` | Top speed in controller units. |
-| `MOVE.MOTOR_START_SETTINGS.UP_DELAY` | Start delay when travelling up, in seconds. |
-| `MOVE.MOTOR_START_SETTINGS.DOWN_DELAY` | Start delay when travelling down, in seconds. |
-| `MOVE.MOTOR_START_SETTINGS.ACCELERATION_RATE_UP` | Acceleration when travelling up. |
-| `MOVE.MOTOR_START_SETTINGS.ACCELERATION_RATE_DOWN` | Acceleration when travelling down. |
+| `move.motor_speed` | Top speed in studs/s. |
+| `move.motor_start_settings.up_delay` | Start delay when travelling up, in seconds. |
+| `move.motor_start_settings.down_delay` | Start delay when travelling down, in seconds. |
+| `move.motor_start_settings.acceleration_rate_up` | Acceleration when travelling up, in studs/s². Defaults to `3`. |
+| `move.motor_start_settings.acceleration_rate_down` | Acceleration when travelling down, in studs/s². Defaults to `3`. |
 
 ## Slowing and leveling
 
-| `MOVE.METHOD` | Effect |
+| `move.method` | Effect |
 | --- | --- |
-| `1` | Starts the approach using `LEVELING_OFFSET`. |
-| `2` | Calculates braking distance using speed and directional deceleration. This is the default. |
+| `1` | Starts the approach at the greater of `leveling_offset` and the calculated approach distance. |
+| `2` | Uses the calculated approach distance. This is the default. |
+
+The calculated approach distance includes the distance needed to slow to leveling speed, plus `predoors_offset` when pre-opening is enabled.
 
 | Setting | Effect |
 | --- | --- |
-| `MOTOR_STOP_SETTINGS.DECELERATION_RATE_UP` and `DECELERATION_RATE_DOWN` | Set slowing for each direction. Both default to `0.025`. |
-| `LEVELING_SPEED` | Controls the final approach to the platform-center height. Keep it positive and at or below `MOTOR_SPEED`. |
+| `motor_stop_settings.deceleration_rate_up` and `deceleration_rate_down` | Set deceleration for each direction in studs/s². Both default to `6`. |
+| `leveling_speed` | Controls the final approach to the platform-center height. Keep it positive and at or below `motor_speed`. |
 
 [Movement limits and defaults](/hera/reference/configuration#movement)
 
 ## Movement engine
 
-| `MOVE.ENGINE` | Movement engine |
+| `move.engine` | Movement engine |
 | --- | --- |
 | `1` | Moves the assembly with CFrame. |
 | `2` | Uses a PrismaticConstraint servo. |
 
 ## Pre-opening
 
-| Setting in `MOVE` | Effect |
+| Setting in `move` | Effect |
 | --- | --- |
-| `PREDOORS_ENABLED` | Allows a normal-service entrance to open during final leveling. |
-| `PREDOORS_OFFSET` | Distance from the landing at which pre-opening can begin. |
-| `PREDOORS_IGNORE_DOOR_OPEN_DELAY` | Controls whether pre-opening bypasses the normal arrival opening delay. |
+| `predoors_enabled` | Allows a normal-service entrance to open during final leveling. |
+| `predoors_offset` | Distance from the landing at which pre-opening can begin. |
+| `predoors_ignore_door_open_delay` | Controls whether pre-opening bypasses the normal arrival opening delay. |
 
 ## Counterweight and sheaves
 
-An optional `COUNTERWEIGHT` model moves beside the car. It needs a `.MAIN` reference part. Edit `MOVE.COUNTERWEIGHT`:
+An optional `COUNTERWEIGHT` model moves beside the car. It needs a `.MAIN` reference part. Edit `move.counterweight`:
 
 ```lua
-COUNTERWEIGHT = {
-    COUNTERWEIGHT_ENABLED = true,
-    SHEAVE_ENABLED = false,
-    COUNTERWEIGHT_AXIS = { AXIS = Enum.Axis.Y, MULTIPLIER = -1 },
-    SHEAVE_AXIS = { AXIS = Enum.Axis.X, MULTIPLIER = 1 },
+counterweight = {
+    counterweight_enabled = true,
+    sheave_enabled = false,
+    counterweight_axis = { axis = Enum.Axis.Y, multiplier = -1 },
+    sheave_axis = { axis = Enum.Axis.X, multiplier = 1 },
 },
 ```
 
-`MULTIPLIER = -1` drives the counterweight opposite the car along the selected axis. Use `.SHEAVE` parts in the counterweight assembly when enabling sheave animation.
+`multiplier = -1` drives the counterweight opposite the car along the selected axis. Use `.SHEAVE` parts in the counterweight assembly when enabling sheave animation.
 
 [Counterweight settings](/hera/reference/configuration#counterweight)
