@@ -40,6 +40,12 @@
   "contextual": {
     "options": ["copy", "view", "assistant", "mcp", "add-mcp"]
   },
+  "redirects": [
+    {
+      "source": "/guides/platform-overview",
+      "destination": "/guides/introduction"
+    }
+  ],
   "navigation": {
     "global": {
       "anchors": [
@@ -58,7 +64,7 @@
           {
             "group": "Fundamentals",
             "icon": "compass",
-            "pages": ["guides/platform-overview", "guides/core-concepts"]
+            "pages": ["guides/introduction", "guides/core-concepts"]
           },
           {
             "group": "Guides",
