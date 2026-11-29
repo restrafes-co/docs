@@ -96,7 +96,6 @@
       {
         "tab": "Hera",
         "icon": "/logo/hera.svg",
-        "hidden": true,
         "groups": [
           {
             "group": "Start here",
