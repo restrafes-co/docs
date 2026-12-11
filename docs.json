@@ -89,7 +89,7 @@
           {
             "group": "Developer APIs",
             "icon": "square-terminal",
-            "pages": ["api/overview", "api/callbox"]
+            "pages": ["api/overview", "api/keypad", "api/callbox"]
           },
           {
             "group": "MCP",

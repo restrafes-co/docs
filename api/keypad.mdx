@@ -1,0 +1,79 @@
+---
+title: "Keypad API"
+description: "Connect a Roblox keypad or text field to an XCS reader and check the code against a PIN identity."
+icon: "key-round"
+---
+
+Your experience supplies the buttons or text field. From a server `Script`, fire the reader model’s `API` BindableEvent with `onPin` for a complete code or `onKeypad` for each button press.
+
+## Set up the reader
+
+1. [Connect the reader to an access point](/guides/location-setup#add-access-points) and check that the access point is active and armed.
+2. In your organization, open **Identities → Enroll Identity** and select **Passwords/PINs**. Enter an alias and one or more codes, then select **Enroll Identity**.
+3. Give the PIN identity access to the access point directly or through an access group.
+
+Use codes created for your experience. Never ask players for a Roblox or XCS account password.
+
+## Submit a complete code
+
+If your UI collects the whole code, send it once when the player submits. In this example, `reader` is the reader model, `player` is the Roblox `Player` who submitted the form, and `code` is the text they entered.
+
+```lua
+reader.API:Fire({
+    request = "onPin",
+    player = player,
+    pin = code,
+})
+```
+
+Pass `pin` as a string, even for a numeric PIN. For example, `"0042"` and `"42"` are different codes. XCS matches letters, spaces, and symbols exactly, including case. A complete code replaces any digits that player has already entered on this reader.
+
+<Callout type="warning">
+  If your UI uses a RemoteEvent, take the player from <code>OnServerEvent</code>. Choose the reader on the server, check the player’s distance, and limit attempts per player. Never forward a client-supplied request table directly to the reader. See <a href="https://create.roblox.com/docs/scripting/security/client-server-boundary">Roblox’s server validation guidance</a>.
+</Callout>
+
+## Connect keypad buttons
+
+Add a folder named `Keypad` to the reader model. Put an anchored part with a `ClickDetector` in the folder for each button. Name each part after the key it sends, such as `0`, `*`, or `#`. Place this server `Script` directly inside the reader model.
+
+```lua
+local reader = script.Parent
+local api = reader:WaitForChild("API")
+local keypad = reader:WaitForChild("Keypad")
+
+for _, button in keypad:GetChildren() do
+    local detector = button:FindFirstChildOfClass("ClickDetector")
+    if not detector or not button:IsA("BasePart") then continue end
+
+    detector.MouseClick:Connect(function(player)
+        local character = player.Character
+        local root = character and character:FindFirstChild("HumanoidRootPart")
+        if not root or (root.Position - button.Position).Magnitude > detector.MaxActivationDistance then
+            return
+        end
+
+        api:Fire({
+            request = "onKeypad",
+            player = player,
+            key = button.Name,
+        })
+    end)
+end
+```
+
+| `key` | What the reader does |
+| --- | --- |
+| `0` through `9` | Appends one digit. You can send a string or a number. |
+| `Backspace` | Removes the last digit. |
+| `*` or `Clear` | Clears the entry. |
+| `#` or `Enter` | Submits the digits and clears the entry. An empty entry does nothing. |
+
+Each reader keeps a separate entry for each player. It clears unfinished entries after **10 seconds** of inactivity, when the player leaves, or when the reader disconnects, is disabled, or is disarmed. Both input methods accept up to 256 characters.
+
+## Test access
+
+With `0042` enrolled as a test PIN, press `0`, `0`, `4`, `2`, then `#`. The reader checks access only when you submit. Wait for the reader to return to its ready state, then try a code you haven’t enrolled.
+
+The reader fires `onAccessGranted` or `onAccessDenied` on `reader.API.Event`. These are the same events used for card scans. The reader ignores input while it’s processing another scan.
+
+XCS checks only the PIN identity for that submission. A player’s card, Roblox account, or group membership can’t turn an incorrect code into a grant. The activity log records the player’s Roblox user ID and the decision without storing the submitted code.

@@ -44,9 +44,9 @@ Rules determine who can pass through an access point. Each rule specifies one of
 - Roblox user: Allow a specific player by their Roblox user ID or username, or by their linked XCS platform account, which resolves to their Roblox identity.
 - Roblox group: Allow any player who belongs to a specified Roblox group.
 - Card: Allow access via a physical or virtual card number.
-- PIN: Allow access via a personal identification number.
+- PIN: Check a code entered through a [keypad or text field](/api/keypad).
 
-Rules can be combined. An access point evaluates all its rules and grants access if any rule matches.
+An access point can accept multiple identity types. When a player submits a code, XCS checks only the matching PIN identities, even if the player also has access through a card or Roblox account.
 
 ## Access groups vs roles
 
@@ -71,6 +71,6 @@ A third-party XCS provider is an authorized contractor or company that administe
 
 Remote unlock bypasses normal rule evaluation and sends an unlock command from the XCS dashboard or Consumer API to a Roblox game server.
 
-XCS publishes remote-unlock and Telephone Entry messages to the location’s shared `xcs-location-{locationId}` MessagingService topic. Regular card, PIN, Roblox, and access-group evaluation continues to run inside the game server through the XCS package.
+XCS publishes remote-unlock and Telephone Entry messages to the location’s shared `xcs-location-{locationId}` MessagingService topic. For regular scans, the Roblox game server sends the credentials to XCS for an access decision.
 
 See [Remote Unlock Setup](/guides/remote-unlock-setup) for Roblox configuration and [Remote Unlock API](/api/remote-unlock) for the request and message contracts.
