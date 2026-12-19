@@ -1,0 +1,94 @@
+---
+title: "Multi API"
+description: "Call a bank of elevators, follow the assigned car, and lock shared hall buttons."
+icon: "elevator"
+---
+
+Multi `26.12.19` adds the shared [Hera controller requests](/hera/integration/controller-api) to the bank's `API` BindableEvent. Earlier versions accept `modifyLock` but ignore `queueAdd` on the bank.
+
+## Place a hall call
+
+Run this from a server Script after the cars have started. In the supplied model, `workspace.multi` is the bank. This example calls a car to floor 2 for a passenger going up through the front entrance.
+
+```lua
+local bank = workspace:WaitForChild("multi")
+local api = bank:WaitForChild("API")
+
+api:Fire({
+    request = "queueAdd",
+    data = {floor = 2, doorGroup = 1, direction = 1, source = "api"},
+})
+```
+
+Use `direction = 1` for up, `-1` for down, or `0` for a neutral call. Set `accessibility = true` in `data` for extended door timers. A matching [hall button](/hera/integration/group-control-and-displays#multi-group-control) lights until pickup. A script can call a served entrance even if it has no button for that direction.
+
+| Where you send the request | Who answers |
+| --- | --- |
+| `bank.API` | Multi chooses an eligible car and can reassign the call. |
+| `bank.ELEVATORS.A.API` | Car A handles the request directly. |
+
+Use `source = "api"` for scripts or `"landing"` for a custom hall panel. Multi sends the assignment to the chosen car with source `"api"`. Send car button calls (`"car"`), service commands and car button locks directly to that car.
+
+## Follow an assignment
+
+Connect before sending the call. This listener tracks all assignments for the bank, including calls from physical buttons.
+
+```lua
+local api = workspace:WaitForChild("multi"):WaitForChild("API")
+api.Event:Connect(function(message)
+    local data = message.data
+    if message.event == "carAssigned" then
+        print(data.car.Name, data.floor, data.direction, data.doorGroup)
+    elseif message.event == "onMultibayError" then
+        warn(data.reason, data.floor, data.direction, data.doorGroup)
+    end
+end)
+```
+
+Multi emits `carAssigned` when a car accepts. The same call can receive another assignment if that car leaves service. If no car can take the call, `onMultibayError` reports `no_eligible_car`. Check that a car is in normal service and serves the requested floor and entrance.
+
+For one request, use [Hera's confirmation example](/hera/integration/controller-api#receive-completion-or-cancellation) with the bank as the controller. Set `confirm = true` on the request and pass a separate, parented BindableEvent as `data.api`.
+
+| Callback on the private event | Meaning |
+| --- | --- |
+| `api-onCallResult` | `data.success` reports acceptance. Check `data.reason` for rejection. A matching call shares the existing stop and returns `duplicate = true`. |
+| `api-onArrival` | The assigned car served the call. Read `data.car` for its model. |
+| `api-onCancelled` | An accepted call was withdrawn or ran out of eligible cars. Reassignment alone keeps the callback active. |
+
+## Cancel a call
+
+Use the original floor, door group and direction. This cancels the shared bank call for everyone waiting on it and asks the assigned car to remove that stop. A moving car may finish braking.
+
+```lua
+api:Fire({
+    request = "queueRemove",
+    data = {floor = 2, doorGroup = 1, direction = 1},
+})
+```
+
+## Lock shared buttons
+
+Use `lock` with source `"hall"`. This example disables both directions at the front entrance on floor 2. Set `enabled = false` to unlock them.
+
+```lua
+api:Fire({
+    request = "lock",
+    data = {
+        {source = "hall", floor = 2, doorGroup = 1, enabled = true},
+    },
+})
+```
+
+Older scripts can keep using `request = "modifyLock"` with the same list of entries and no `source`. Both requests change the same button lock. Scripted calls and existing calls remain active. To restrict scripted access, apply a [floor lockout](/hera/extensions/floor-lockouts) on each car serving the floor.
+
+## Read bank state
+
+Use the [startup example](/hera/integration/controller-api#connect-and-wait-for-startup) with `"multi"` as the model name. Multi echoes `data.returnId` in `returnStates` and sets `data.confirmsCalls = true`.
+
+| Field in `data.states` | Meaning |
+| --- | --- |
+| `ready` | The bank is listening. Cars can still be starting up. |
+| `queue` | Active bank calls with `floor`, `doorGroup`, `direction`, `source`, optional `accessibility` and the assigned `car` once confirmed. |
+| `cars` | One entry per car with its model in `car`, plus `available`, `floor`, `currentMoveDirection` and `currentQueueDirection`. |
+
+Listen for `onQueueChanged` to refresh the shared queue from `data.queue`. Use `queueCheck` to ask cars handling bank calls to recheck dispatch. For door states, service modes or a car's full queue, request [car state](/hera/reference/events#state-response) on its own `API`.

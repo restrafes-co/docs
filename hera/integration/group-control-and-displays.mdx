@@ -4,26 +4,23 @@ description: "Wire shared hall stations and connect accessories to Hera car even
 icon: "panels-top-left"
 ---
 
-## Array group control
+## Multi group control
 
-Array assigns shared hall calls to eligible cars. Each car runs its own Hera core and queue, with acceptance and cancellation callbacks.
+Multi assigns shared hall calls to eligible cars. Each car runs its own Hera core and queue. To place a call from a script, use the [Multi API](/hera/integration/multi-api).
 
 ### Set up a group
 
 | Child of the group controller | Purpose |
 | --- | --- |
-| `CONFIGURATION` | Array settings, including entrance aliases. |
-| Loader | Starts Array. |
+| `settings` | Multi settings, including entrance aliases. The loader under `settings` starts the bank. |
 | `ELEVATORS` | Contains the complete car models. |
 | `CALLBUTTONS` | Contains shared hall stations grouped by floor. |
 
-Match station aliases to the car group IDs in `miscellaneous.door_group_aliases`. For example, `CALLBUTTONS/2/.BUTTONS/F/U/BUTTON` registers an Up call at floor `2` for entrance alias `F`. Use `D` for Down or `N` for neutral. A direct part named `LED` carries the station lamp; without one, Array uses `BUTTON`.
+Match station aliases to the car group IDs in `miscellaneous.door_group_aliases`. For example, `CALLBUTTONS/2/.BUTTONS/F/U/BUTTON` registers an Up call at floor `2` for entrance alias `F`. You can also name the panel with its numeric group ID. Use `D` for Down or `N` for neutral. Multi lights the fixture's `LED` parts or, if there are none, the `BUTTON` itself.
 
 ### Call assignment
 
-Array ranks eligible cars by service at the calling floor, compatible approach, then idle availability. It prefers the closer car within each rank. A rejected or cancelled assignment can fall through to another eligible car. Array submits source `"api"`.
-
-The bank's `API` publishes `carAssigned` with `car`, `floor`, `direction` and `doorGroup`. The station lamp clears at pickup. If Array exhausts the eligible cars, it publishes `onMultibayError` with the call key and reason.
+Multi first looks for a car that can serve the landing immediately. It then considers cars approaching in a compatible direction, idle cars and finally other eligible cars. It prefers the closer car within each group. [Follow an assignment](/hera/integration/multi-api#follow-an-assignment) to see which car accepted and when Multi sends another car.
 
 ## Hall lanterns
 

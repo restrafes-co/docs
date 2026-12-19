@@ -1,10 +1,17 @@
 ---
 title: "Controller API"
-description: "Connect to a Hera car, submit calls and handle registration and service outcomes."
+description: "Connect to a Hera car or Multi bank, place calls and track their outcomes."
 icon: "braces"
 ---
 
-Use `Elevator/API` from a server Script or accessory. The BindableEvent is server-local. Code installed under `Elevator/extensions` can use the [extension controller](/hera/extensions/controller).
+Use the controller's `API` BindableEvent from a server Script or accessory. Code installed under `Elevator/extensions` can use the [extension controller](/hera/extensions/controller).
+
+| Target | Use it for |
+| --- | --- |
+| `Elevator/API` | Calls, buttons, doors and service controls for one car. |
+| `multi/API` | [Multi bank calls](/hera/integration/multi-api), shared buttons and assignments in Multi `26.12.19` or later. |
+
+Both targets accept `queueAdd`, `queueRemove`, `queueCheck`, `getStates` and `lock`. For a bank, replace `"Elevator"` with `"multi"` in the startup example. Multi chooses a car for each shared call.
 
 ## Connect and wait for startup
 
@@ -52,8 +59,8 @@ Send `{request = name, data = payload}` and listen on `api.Event` for `{event = 
 | Source | Use for |
 | --- | --- |
 | `"api"` | An external integration |
-| `"car"` | A car button input |
-| `"landing"` | A hall input for this car |
+| `"car"` | A car button input sent directly to one car |
+| `"landing"` | A hall input for a car or bank |
 
 ```lua
 api:Fire({
@@ -108,7 +115,7 @@ The 120-second timeout disposes of the listener; it does not withdraw the call. 
 
 ## Read current state
 
-`snapshot.states` contains movement, queue and service state. `snapshot.doorStates` is a separate table keyed by numeric group. Follow subsequent events for changes. [Fields and event names](/hera/reference/events)
+For a car, `snapshot.states` contains movement, queue and service state. `snapshot.doorStates` is a separate table keyed by numeric group. See [car fields and events](/hera/reference/events). For a bank, read [shared calls and car availability](/hera/integration/multi-api#read-bank-state) from `snapshot.states`.
 
 ## Remove a call
 
@@ -130,14 +137,14 @@ api:Fire({
 })
 ```
 
-This request controls access to built-in buttons. Clear it with the same entries and `enabled = false`. Use `"hall"` for button locks and `"landing"` as the source for hall-origin calls. Use an [extension lock](/hera/extensions/floor-lockouts) to cover scripted calls or withdraw queued calls.
+This request controls access to built-in buttons. Clear it with the same entries and `enabled = false`. Multi applies only the `"hall"` entries to shared buttons and accepts [legacy `modifyLock` requests](/hera/integration/multi-api#lock-shared-buttons). Use an [extension lock](/hera/extensions/floor-lockouts) on the car to cover scripted calls or withdraw queued calls.
 
 ## Other controls
 
 | Request | Effect |
 | --- | --- |
 | `queueCheck` | Rechecks dispatch. |
-| `riotService` | With `data.enabled = true`, rejects new ordinary calls to `main.primary_floor`. |
-| `playerWelds` | Uses `data.status` to request passenger attachment or release. |
+| `riotService` | Car only. With `data.enabled = true`, rejects new ordinary calls to `main.primary_floor`. |
+| `playerWelds` | Car only. Uses `data.status` to request passenger attachment or release. |
 
 Use the [service-control API](/hera/reference/service-api) for recall and operator modes and the [extension door methods](/hera/extensions/controller#doors) for normal-service door commands.

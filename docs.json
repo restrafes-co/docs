@@ -162,6 +162,7 @@
             "icon": "blocks",
             "pages": [
               "hera/integration/controller-api",
+              "hera/integration/multi-api",
               "hera/integration/group-control-and-displays"
             ]
           },
