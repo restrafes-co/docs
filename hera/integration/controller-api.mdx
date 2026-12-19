@@ -9,13 +9,13 @@ Use the controller's `API` BindableEvent from a server Script or accessory. Code
 | Target | Use it for |
 | --- | --- |
 | `Elevator/API` | Calls, buttons, doors and service controls for one car. |
-| `multi/API` | [Multi bank calls](/hera/integration/multi-api), shared buttons and car assignments. |
+| `Hera Multi/API` | [Multi bank calls](/hera/integration/multi-api), shared buttons and car assignments. |
 
-Both targets accept `queueAdd`, `queueRemove`, `queueCheck`, `getStates` and `lock`. For a bank, replace `"Elevator"` with `"multi"` in the startup example. Multi chooses a car for each shared call.
+Both targets accept `queueAdd`, `queueRemove`, `queueCheck`, `getStates` and `lock`.
 
 ## Connect and wait for startup
 
-A listener that joins late can miss `onReady`. Connect first and request a state snapshot with a unique `returnId`. This example works from a server Script with a model named `Elevator`.
+A listener that joins late can miss `onReady`. Connect first and request a state snapshot with a unique `returnId`. For a bank, replace `"Elevator"` with `"Hera Multi"`.
 
 ```lua
 local HttpService = game:GetService("HttpService")
@@ -71,7 +71,7 @@ api:Fire({
 
 ### Receive completion or cancellation
 
-Set `confirm = true` on the outer request and supply a **parented BindableEvent** as `data.api`. Connect the callback before sending. This snippet continues from the startup example.
+Set `confirm = true` on the request and pass a **parented BindableEvent** as `data.api`. Connect the callback before sending.
 
 ```lua
 local reply = Instance.new("BindableEvent")
@@ -111,7 +111,7 @@ end)
   An accepted same-floor `"car"` request can operate the doors directly without an arrival callback. Use a matching door-state observation if your car panel integration needs confirmation.
 </Note>
 
-The 120-second timeout disposes of the listener; it does not withdraw the call. Use `queueRemove` to withdraw it.
+The 120-second timeout disconnects the listener. Use `queueRemove` to cancel the call.
 
 ## Read current state
 

@@ -6,10 +6,10 @@ icon: "braces"
 
 ## Place a hall call
 
-Run this from a server Script after the cars have started. In the supplied model, `workspace.multi` is the bank. This example calls a car to floor 2 for a passenger going up through the front entrance.
+After the cars start, use a server Script to place an up call at the front entrance on floor 2.
 
 ```lua
-local bank = workspace:WaitForChild("multi")
+local bank = workspace:WaitForChild("Hera Multi")
 local api = bank:WaitForChild("API")
 
 api:Fire({
@@ -18,7 +18,7 @@ api:Fire({
 })
 ```
 
-Use `direction = 1` for up, `-1` for down, or `0` for a neutral call. Set `accessibility = true` in `data` for extended door timers. A matching [hall button](/hera/integration/group-control-and-displays#multi-group-control) lights until pickup. A script can call a served entrance even if it has no button for that direction.
+Use `direction = 1` for up, `-1` for down, or `0` for a neutral call. Set `accessibility = true` in `data` for extended door timers. A matching [hall button](/hera/integration/group-control-and-displays#multi-group-control) lights until pickup, but a scripted call doesn't require one.
 
 | Where you send the request | Who answers |
 | --- | --- |
@@ -29,10 +29,10 @@ Use `source = "api"` for scripts or `"landing"` for a custom hall panel. Multi s
 
 ## Follow an assignment
 
-Connect before sending the call. This listener tracks all assignments for the bank, including calls from physical buttons.
+Connect before placing a call to see all bank assignments, including calls from physical buttons.
 
 ```lua
-local api = workspace:WaitForChild("multi"):WaitForChild("API")
+local api = workspace:WaitForChild("Hera Multi"):WaitForChild("API")
 api.Event:Connect(function(message)
     local data = message.data
     if message.event == "carAssigned" then
@@ -43,9 +43,9 @@ api.Event:Connect(function(message)
 end)
 ```
 
-Multi emits `carAssigned` when a car accepts. The same call can receive another assignment if that car leaves service. If no car can take the call, `onMultibayError` reports `no_eligible_car`. Check that a car is in normal service and serves the requested floor and entrance.
+If the assigned car leaves service, Multi can emit `carAssigned` again for the same call. For `no_eligible_car`, check that a car in normal service serves the requested floor and entrance.
 
-For one request, use [Hera's confirmation example](/hera/integration/controller-api#receive-completion-or-cancellation) with the bank as the controller. Set `confirm = true` on the request and pass a separate, parented BindableEvent as `data.api`.
+To [track one call](/hera/integration/controller-api#receive-completion-or-cancellation), set `confirm = true` on the request and pass a separate, parented BindableEvent as `data.api`.
 
 | Callback on the private event | Meaning |
 | --- | --- |
@@ -55,7 +55,7 @@ For one request, use [Hera's confirmation example](/hera/integration/controller-
 
 ## Cancel a call
 
-Use the original floor, door group and direction. This cancels the shared bank call for everyone waiting on it and asks the assigned car to remove that stop. A moving car may finish braking.
+Use the original floor, door group and direction. `queueRemove` cancels the shared stop for all callers. A moving car may finish braking.
 
 ```lua
 api:Fire({
@@ -66,7 +66,7 @@ api:Fire({
 
 ## Lock shared buttons
 
-Use `lock` with source `"hall"`. This example disables both directions at the front entrance on floor 2. Set `enabled = false` to unlock them.
+Use `source = "hall"` to lock both directions at an entrance. Set `enabled = false` to unlock them.
 
 ```lua
 api:Fire({
@@ -77,11 +77,11 @@ api:Fire({
 })
 ```
 
-Older scripts can keep using `request = "modifyLock"` with the same list of entries and no `source`. Both requests change the same button lock. Scripted calls and existing calls remain active. To restrict scripted access, apply a [floor lockout](/hera/extensions/floor-lockouts) on each car serving the floor.
+Older scripts can use `request = "modifyLock"` with the same entries and no `source`. Button locks leave scripted and existing calls active. To restrict scripted access, apply a [floor lockout](/hera/extensions/floor-lockouts) on each car serving the floor.
 
 ## Read bank state
 
-Use the [startup example](/hera/integration/controller-api#connect-and-wait-for-startup) with `"multi"` as the model name. Multi echoes `data.returnId` in `returnStates` and sets `data.confirmsCalls = true`.
+Send [`getStates`](/hera/integration/controller-api#connect-and-wait-for-startup) to the bank. The `returnStates` response echoes `data.returnId` and sets `data.confirmsCalls = true`.
 
 | Field in `data.states` | Meaning |
 | --- | --- |
