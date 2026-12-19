@@ -4,8 +4,6 @@ description: "Call a bank of elevators, follow the assigned car, and lock shared
 icon: "elevator"
 ---
 
-Multi `26.12.19` adds the shared [Hera controller requests](/hera/integration/controller-api) to the bank's `API` BindableEvent. Earlier versions accept `modifyLock` but ignore `queueAdd` on the bank.
-
 ## Place a hall call
 
 Run this from a server Script after the cars have started. In the supplied model, `workspace.multi` is the bank. This example calls a car to floor 2 for a passenger going up through the front entrance.
