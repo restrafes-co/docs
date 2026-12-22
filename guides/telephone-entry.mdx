@@ -30,7 +30,7 @@ No answer, a hangup, or reaching the call limit results in a denial.
 Before a dial code can be created:
 
 - Telephone Entry must be enabled for the organization.
-- The location must have a Roblox universe and Open Cloud API key configured under **Settings → Messaging**.
+- The location must be linked to a Roblox universe and use either the organization's Open Cloud API key or its own.
 - The recipient must be an XCS user with a **present** identity in the organization.
 - The recipient must have a verified email address.
 - The recipient must have a verified phone number.
@@ -69,15 +69,13 @@ Turning off **Allow phone calls** disables the user's existing dial routes and p
 
 Telephone Entry uses the location's Roblox MessagingService connection for live call transcripts and responses.
 
-1. Open the location in XCS.
-2. Go to **Settings → Messaging**.
-3. Confirm that the correct Roblox universe is linked.
-4. Add an Open Cloud API key with MessagingService publish permission.
-5. Save the settings.
+1. Open **Location Settings → General** and select **Configure messaging**.
+2. Check that the **Universe ID** matches your experience. If it's missing, start a live server with the XCS integration installed.
+3. If the status is **Not configured**, paste an Open Cloud API key with MessagingService publish permission for this universe and select **Save changes**. If you see **Organization default** or **Location override**, a key is already set.
 
-See [Remote Unlock Setup](/guides/remote-unlock-setup) for instructions on creating and protecting an Open Cloud API key.
+See [Remote Unlock Setup](/guides/remote-unlock-setup) to create a key or set an organization default.
 
-The Telephone Entry table remains visible when Messaging is not configured. Selecting **New Route** will show a setup reminder and a link to Messaging settings.
+You can still view the Telephone Entry table before setup. If **New Route** shows a setup reminder, select **Open Messaging settings** to go straight to the dialog.
 
 ## Create a dial code
 
@@ -144,8 +142,9 @@ If the recipient's email becomes unverified, XCS also switches the route off and
   </Accordion>
   <Accordion title="Creating a route opens a setup reminder">
     <p>
-      Configure the location's Roblox universe and Open Cloud API key under
-      <strong>Location Settings → Messaging</strong>.
+      Select <strong>Open Messaging settings</strong> in the reminder, or go to
+      <strong>Location Settings → General → Configure messaging</strong>.
+      Check the linked universe and the Open Cloud API key status.
     </p>
   </Accordion>
   <Accordion title="A recipient is missing from the selector">

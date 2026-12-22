@@ -12,16 +12,18 @@ Configure the location’s Roblox MessagingService connection before sending rem
 - Access to the Roblox experience in Creator Dashboard
 - A running server that uses the stock XCS package or subscribes to the XCS location topic
 
-## 1. Find the Roblox universe ID
+## 1. Check the linked Roblox universe
 
-1. Open the [Roblox Creator Dashboard](https://create.roblox.com).
-2. Select the experience.
-3. Copy the Universe ID from the experience settings or its dashboard URL.
+1. Start a live server with the XCS integration installed. XCS links the location to the Roblox universe on the first sync.
+2. In XCS, open **Location Settings → General** and select **Configure messaging**.
+3. Check that the **Universe ID** matches your experience in the [Roblox Creator Dashboard](https://create.roblox.com).
+
+If the current key can already publish to this universe, skip to [Receive unlock messages](#4-receive-unlock-messages).
 
 ## 2. Create an Open Cloud API key
 
-1. Open **Open Cloud > API Keys** in Creator Dashboard.
-2. Create a key with MessagingService `publish` permission for the universe.
+1. Open [API Keys](https://create.roblox.com/dashboard/credentials?activeTab=ApiKeysTab) in Creator Dashboard.
+2. Create a key with `universe-messaging-service:publish` permission for this universe. For an organization default, include every universe linked to the organization.
 3. Copy the key and store it securely.
 
 <Callout type="warning">
@@ -30,13 +32,16 @@ Configure the location’s Roblox MessagingService connection before sending rem
 
 ## 3. Configure XCS
 
-1. Open the location’s **Settings > Messaging** page and link the Roblox Universe ID.
-2. Configure an Open Cloud key:
-   - **Organization Settings > Messaging** sets a default for linked locations without an override.
-   - **Location Settings > Messaging** sets a key for one location. Select **Use organization key** to remove the override.
-3. Save the settings.
+| To use the key for                       | Open                                                      |
+| ---------------------------------------- | --------------------------------------------------------- |
+| All linked locations without an override | **Organization Settings → General → Configure messaging** |
+| One location                             | **Location Settings → General → Configure messaging**     |
 
-XCS validates an organization key against the organization’s linked universes. A location override is validated against that location’s universe.
+If a key is already set, select the pencil icon to edit it. Paste the Open Cloud API key and select **Save changes**.
+
+XCS validates the organization key against all linked universes and a location override against that location’s universe.
+
+To remove an override when an organization key is available, select **Use organization key** in the location’s dialog.
 
 ## 4. Receive unlock messages
 
